@@ -1,0 +1,16 @@
+.env
+.secrets.json
+__pycache__/
+runs/
+.build/
+*.zip
+.venv
+private/
+deck/node_modules/
+.gstack/
+video/out/
+docs/solution/node_modules/
+docs/solution/package*.json
+video/
+deck/qa/
+.DS_Store

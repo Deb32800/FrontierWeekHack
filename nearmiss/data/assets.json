@@ -1,0 +1,613 @@
+[
+  {
+    "id": "P-101",
+    "name": "Condensate transfer pump A",
+    "type": "pump",
+    "area": "U100",
+    "criticality": "A",
+    "aliases": [
+      "pump 101",
+      "p101",
+      "condensate pump a",
+      "transfer pump a",
+      "pump a",
+      "psv-104",
+      "psv 104",
+      "relief valve on pump a",
+      "safety valve on pump a"
+    ]
+  },
+  {
+    "id": "P-102",
+    "name": "Condensate transfer pump B",
+    "type": "pump",
+    "area": "U100",
+    "criticality": "A",
+    "aliases": [
+      "pump 102",
+      "p102",
+      "condensate pump b",
+      "transfer pump b",
+      "pump b",
+      "psv-105",
+      "psv 105"
+    ]
+  },
+  {
+    "id": "F-110",
+    "name": "Feed filter skid",
+    "type": "filter",
+    "area": "U100",
+    "criticality": "B",
+    "aliases": [
+      "feed filter",
+      "filter skid",
+      "f110",
+      "strainer skid"
+    ]
+  },
+  {
+    "id": "V-120",
+    "name": "Feed surge drum",
+    "type": "vessel",
+    "area": "U100",
+    "criticality": "A",
+    "aliases": [
+      "surge drum",
+      "feed drum",
+      "v120"
+    ]
+  },
+  {
+    "id": "E-130",
+    "name": "Feed preheater",
+    "type": "heat exchanger",
+    "area": "U100",
+    "criticality": "B",
+    "aliases": [
+      "preheater",
+      "feed heater",
+      "e130",
+      "exchanger 130"
+    ]
+  },
+  {
+    "id": "R-201",
+    "name": "Reactor 1",
+    "type": "reactor",
+    "area": "U200",
+    "criticality": "A",
+    "aliases": [
+      "reactor 1",
+      "reactor one",
+      "r201",
+      "reactor 1 agitator"
+    ]
+  },
+  {
+    "id": "R-202",
+    "name": "Reactor 2",
+    "type": "reactor",
+    "area": "U200",
+    "criticality": "A",
+    "aliases": [
+      "reactor 2",
+      "reactor two",
+      "r202",
+      "reactor 2 agitator"
+    ]
+  },
+  {
+    "id": "K-210",
+    "name": "Recycle gas compressor",
+    "type": "compressor",
+    "area": "U200",
+    "criticality": "A",
+    "aliases": [
+      "recycle compressor",
+      "recycle gas compressor",
+      "gas compressor",
+      "k210"
+    ]
+  },
+  {
+    "id": "V-220",
+    "name": "Reactor knock-out drum",
+    "type": "vessel",
+    "area": "U200",
+    "criticality": "B",
+    "aliases": [
+      "knock-out drum",
+      "knockout drum",
+      "ko drum",
+      "v220"
+    ]
+  },
+  {
+    "id": "CS-230",
+    "name": "Catalyst loading station",
+    "type": "station",
+    "area": "U200",
+    "criticality": "B",
+    "aliases": [
+      "catalyst hopper",
+      "catalyst loading",
+      "catalyst station",
+      "cs230"
+    ]
+  },
+  {
+    "id": "C-301",
+    "name": "Distillation column 1",
+    "type": "column",
+    "area": "U300",
+    "criticality": "A",
+    "aliases": [
+      "column 301",
+      "distillation column",
+      "splitter column",
+      "tower 301",
+      "c301",
+      "column 1"
+    ]
+  },
+  {
+    "id": "C-302",
+    "name": "Stripper column",
+    "type": "column",
+    "area": "U300",
+    "criticality": "A",
+    "aliases": [
+      "stripper",
+      "column 302",
+      "c302",
+      "stripper tower"
+    ]
+  },
+  {
+    "id": "E-310",
+    "name": "Reboiler",
+    "type": "heat exchanger",
+    "area": "U300",
+    "criticality": "B",
+    "aliases": [
+      "reboiler",
+      "e310"
+    ]
+  },
+  {
+    "id": "V-320",
+    "name": "Reflux drum",
+    "type": "vessel",
+    "area": "U300",
+    "criticality": "B",
+    "aliases": [
+      "reflux drum",
+      "v320"
+    ]
+  },
+  {
+    "id": "P-330",
+    "name": "Reflux pump",
+    "type": "pump",
+    "area": "U300",
+    "criticality": "B",
+    "aliases": [
+      "reflux pump",
+      "p330",
+      "pump 330"
+    ]
+  },
+  {
+    "id": "FL-340",
+    "name": "Flare knock-out drum and flare line",
+    "type": "flare",
+    "area": "U300",
+    "criticality": "A",
+    "aliases": [
+      "flare",
+      "flare line",
+      "flare header",
+      "flare drum",
+      "fl340"
+    ]
+  },
+  {
+    "id": "T-401",
+    "name": "Storage tank 1 (gasoline blend)",
+    "type": "tank",
+    "area": "TF",
+    "criticality": "A",
+    "aliases": [
+      "tank 401",
+      "tank 1",
+      "gasoline tank",
+      "t401",
+      "lt-401",
+      "lt 401",
+      "level gauge on tank 401"
+    ]
+  },
+  {
+    "id": "T-402",
+    "name": "Storage tank 2 (solvent)",
+    "type": "tank",
+    "area": "TF",
+    "criticality": "A",
+    "aliases": [
+      "tank 402",
+      "tank 2",
+      "solvent tank",
+      "t402"
+    ]
+  },
+  {
+    "id": "T-403",
+    "name": "Storage tank 3 (caustic)",
+    "type": "tank",
+    "area": "TF",
+    "criticality": "B",
+    "aliases": [
+      "tank 403",
+      "tank 3",
+      "caustic tank",
+      "t403"
+    ]
+  },
+  {
+    "id": "T-404",
+    "name": "Slop tank",
+    "type": "tank",
+    "area": "TF",
+    "criticality": "B",
+    "aliases": [
+      "slop tank",
+      "tank 404",
+      "t404"
+    ]
+  },
+  {
+    "id": "BW-410",
+    "name": "Tank farm bund wall and drains",
+    "type": "bund",
+    "area": "TF",
+    "criticality": "B",
+    "aliases": [
+      "bund",
+      "bund wall",
+      "dike",
+      "tank farm drain",
+      "bund drain"
+    ]
+  },
+  {
+    "id": "LA-501",
+    "name": "Truck loading arm 1",
+    "type": "loading arm",
+    "area": "LB",
+    "criticality": "A",
+    "aliases": [
+      "loading arm 1",
+      "arm 1",
+      "bay 1 loading arm",
+      "la501"
+    ]
+  },
+  {
+    "id": "LA-502",
+    "name": "Truck loading arm 2",
+    "type": "loading arm",
+    "area": "LB",
+    "criticality": "A",
+    "aliases": [
+      "loading arm 2",
+      "arm 2",
+      "bay 2 loading arm",
+      "la502"
+    ]
+  },
+  {
+    "id": "LB-520",
+    "name": "Loading gantry platform and stairs",
+    "type": "structure",
+    "area": "LB",
+    "criticality": "C",
+    "aliases": [
+      "loading gantry",
+      "gantry stairs",
+      "loading platform",
+      "gantry platform"
+    ]
+  },
+  {
+    "id": "RD-530",
+    "name": "Loading bay pedestrian crossing",
+    "type": "road",
+    "area": "LB",
+    "criticality": "B",
+    "aliases": [
+      "pedestrian crossing",
+      "loading bay crossing",
+      "crossing at the loading bay",
+      "zebra crossing",
+      "crossing"
+    ]
+  },
+  {
+    "id": "B-601",
+    "name": "Steam boiler 1",
+    "type": "boiler",
+    "area": "UT",
+    "criticality": "A",
+    "aliases": [
+      "boiler 1",
+      "boiler one",
+      "b601"
+    ]
+  },
+  {
+    "id": "B-602",
+    "name": "Steam boiler 2",
+    "type": "boiler",
+    "area": "UT",
+    "criticality": "A",
+    "aliases": [
+      "boiler 2",
+      "boiler two",
+      "b602"
+    ]
+  },
+  {
+    "id": "AC-610",
+    "name": "Instrument air compressor",
+    "type": "compressor",
+    "area": "UT",
+    "criticality": "B",
+    "aliases": [
+      "instrument air compressor",
+      "instrument air",
+      "air compressor",
+      "ac610"
+    ]
+  },
+  {
+    "id": "CT-620",
+    "name": "Cooling tower",
+    "type": "cooling tower",
+    "area": "UT",
+    "criticality": "C",
+    "aliases": [
+      "cooling tower",
+      "ct620"
+    ]
+  },
+  {
+    "id": "SS-630",
+    "name": "Main electrical substation",
+    "type": "electrical",
+    "area": "UT",
+    "criticality": "A",
+    "aliases": [
+      "substation",
+      "switch room",
+      "mcc room",
+      "switchgear",
+      "ss630"
+    ]
+  },
+  {
+    "id": "FW-640",
+    "name": "Firewater pump house",
+    "type": "fire protection",
+    "area": "UT",
+    "criticality": "A",
+    "aliases": [
+      "fire pumps",
+      "fire pump",
+      "firewater pump",
+      "firewater pumps",
+      "fire water pump house",
+      "fw640"
+    ]
+  },
+  {
+    "id": "WH-701",
+    "name": "Chemical warehouse racking",
+    "type": "racking",
+    "area": "WH",
+    "criticality": "B",
+    "aliases": [
+      "warehouse racks",
+      "warehouse racking",
+      "racking",
+      "pallet racks",
+      "shelving"
+    ]
+  },
+  {
+    "id": "FT-710",
+    "name": "Warehouse forklift fleet",
+    "type": "vehicle",
+    "area": "WH",
+    "criticality": "B",
+    "aliases": [
+      "warehouse forklift",
+      "forklift charging bay"
+    ]
+  },
+  {
+    "id": "CR-801",
+    "name": "Workshop overhead crane",
+    "type": "crane",
+    "area": "WS",
+    "criticality": "B",
+    "aliases": [
+      "overhead crane",
+      "workshop crane",
+      "gantry crane",
+      "workshop hoist",
+      "cr801"
+    ]
+  },
+  {
+    "id": "WB-810",
+    "name": "Welding and grinding bay",
+    "type": "workshop bay",
+    "area": "WS",
+    "criticality": "B",
+    "aliases": [
+      "welding bay",
+      "grinding bay",
+      "bench grinder"
+    ]
+  },
+  {
+    "id": "DCS-901",
+    "name": "Control room alarm and control system",
+    "type": "control system",
+    "area": "CB",
+    "criticality": "A",
+    "aliases": [
+      "control room alarms",
+      "dcs",
+      "alarm panel",
+      "control system",
+      "alarm system",
+      "control room"
+    ]
+  },
+  {
+    "id": "GT-950",
+    "name": "Main gate and site road",
+    "type": "road",
+    "area": "YD",
+    "criticality": "C",
+    "aliases": [
+      "main gate",
+      "site road",
+      "gate house",
+      "car park"
+    ]
+  },
+  {
+    "id": "AREA-U100",
+    "name": "Unit 100 Feed and Pump House (general area)",
+    "type": "area",
+    "area": "U100",
+    "criticality": "C",
+    "aliases": [
+      "unit 100 feed and pump house",
+      "unit 100",
+      "pump house",
+      "feed area"
+    ]
+  },
+  {
+    "id": "AREA-U200",
+    "name": "Unit 200 Reaction (general area)",
+    "type": "area",
+    "area": "U200",
+    "criticality": "C",
+    "aliases": [
+      "unit 200 reaction",
+      "unit 200",
+      "reaction area",
+      "reactor area"
+    ]
+  },
+  {
+    "id": "AREA-U300",
+    "name": "Unit 300 Separation (general area)",
+    "type": "area",
+    "area": "U300",
+    "criticality": "C",
+    "aliases": [
+      "unit 300 separation",
+      "unit 300",
+      "separation area",
+      "pipe rack"
+    ]
+  },
+  {
+    "id": "AREA-TF",
+    "name": "Tank Farm (general area)",
+    "type": "area",
+    "area": "TF",
+    "criticality": "C",
+    "aliases": [
+      "tank farm",
+      "tank farm"
+    ]
+  },
+  {
+    "id": "AREA-LB",
+    "name": "Loading Bay (general area)",
+    "type": "area",
+    "area": "LB",
+    "criticality": "C",
+    "aliases": [
+      "loading bay",
+      "loading bay",
+      "truck bay"
+    ]
+  },
+  {
+    "id": "AREA-UT",
+    "name": "Utilities (general area)",
+    "type": "area",
+    "area": "UT",
+    "criticality": "C",
+    "aliases": [
+      "utilities",
+      "utilities",
+      "boiler house",
+      "utilities area"
+    ]
+  },
+  {
+    "id": "AREA-WH",
+    "name": "Warehouse (general area)",
+    "type": "area",
+    "area": "WH",
+    "criticality": "C",
+    "aliases": [
+      "warehouse",
+      "warehouse"
+    ]
+  },
+  {
+    "id": "AREA-WS",
+    "name": "Maintenance Workshop (general area)",
+    "type": "area",
+    "area": "WS",
+    "criticality": "C",
+    "aliases": [
+      "maintenance workshop",
+      "workshop",
+      "maintenance workshop"
+    ]
+  },
+  {
+    "id": "AREA-CB",
+    "name": "Control Building (general area)",
+    "type": "area",
+    "area": "CB",
+    "criticality": "C",
+    "aliases": [
+      "control building",
+      "control building"
+    ]
+  },
+  {
+    "id": "AREA-YD",
+    "name": "Yard and Gates (general area)",
+    "type": "area",
+    "area": "YD",
+    "criticality": "C",
+    "aliases": [
+      "yard and gates",
+      "yard",
+      "contractor compound"
+    ]
+  }
+]

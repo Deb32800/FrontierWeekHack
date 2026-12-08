@@ -1,0 +1,23 @@
+flowchart TD
+  Router["Router (Start)"];
+  Replay_agent["Replay agent"];
+  Recorder_agent["Recorder agent"];
+  Intake_agent["Intake agent"];
+  Worker_answers__human_["Worker answers (human)"];
+  Pattern_agent___engine["Pattern agent + engine"];
+  Precedent_agent["Precedent agent"];
+  Brief_agent["Brief agent"];
+  Safety_Manager_decides__human_["Safety Manager decides (human)"];
+  Done__no_decision_needed["Done: no decision needed"];
+  Router --> Replay_agent;
+  Router --> Recorder_agent;
+  Router --> Intake_agent;
+  Intake_agent --> Worker_answers__human_;
+  Intake_agent --> Pattern_agent___engine;
+  Worker_answers__human_ --> Intake_agent;
+  Pattern_agent___engine --> Precedent_agent;
+  Pattern_agent___engine --> Brief_agent;
+  Precedent_agent --> Brief_agent;
+  Brief_agent --> Safety_Manager_decides__human_;
+  Brief_agent --> Done__no_decision_needed;
+  Safety_Manager_decides__human_ --> Recorder_agent;

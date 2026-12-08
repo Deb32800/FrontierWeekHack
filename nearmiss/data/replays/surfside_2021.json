@@ -1,0 +1,43 @@
+{
+  "case_id": "surfside",
+  "title": "Champlain Towers South collapse, Surfside, 2021",
+  "place": "Surfside, Florida, United States",
+  "decision_maker": "The condominium board and the town building department",
+  "asset": {"id": "CTS-POOL-DECK", "name": "Pool deck slab and garage of Champlain Towers South", "criticality": "A",
+            "area": "Champlain Towers South", "supervisor": "Condominium board"},
+  "event": {
+    "date": "24 June 2021",
+    "time": "2021-06-24T05:22:00+00:00",
+    "what_happened": "Part of the 12-storey building collapsed at about 1:22 a.m.",
+    "deaths": 98,
+    "injured": "11"
+  },
+  "warnings": [
+    {
+      "time": "2018-10-08T13:00:00+00:00", "time_label": "8 October 2018",
+      "from": "Morabito Consultants, structural engineer's survey for the board",
+      "text": "Reported failed waterproofing under the pool deck causing \"major structural damage\" to the concrete slab, and \"abundant cracking\" in the garage. Recommended repairs \"in the near future\".",
+      "is_direct_quote": true, "hazard_type": "structural_integrity",
+      "what_actually_happened": "Five weeks later, minutes of a board meeting record a town building official saying \"It appears the building is in very good shape.\" Repairs did not start.",
+      "source": "NPR, 26 and 29 June 2021"
+    },
+    {
+      "time": "2021-04-09T13:00:00+00:00", "time_label": "9 April 2021",
+      "from": "Board president, letter to owners",
+      "text": "\"The concrete deterioration is accelerating.\" The observable damage \"has gotten significantly worse since the initial inspection\". A $15 million repair programme was proposed.",
+      "is_direct_quote": true, "hazard_type": "structural_integrity",
+      "what_actually_happened": "Repair work had not reached the pool deck when the building collapsed 76 days later.",
+      "source": "NPR, 29 June 2021"
+    }
+  ],
+  "honest_limits": [
+    "The 2018 report did not warn of an imminent collapse. It asked for repairs 'in the near future'.",
+    "NIST's 2026 findings say the collapse began at connections between garage columns and the pool deck, and that the main causes were design and construction that did not meet the codes of the time. Added loads and long-term corrosion reduced the margins further. NIST does not say that fixing the 2018 findings would have prevented the collapse.",
+    "This replay applies today's NearMiss rules to warnings on the public record. It shows when a repeated, unanswered warning would have been forced in front of a named decision-maker."
+  ],
+  "sources": [
+    "NPR, 'Engineers Found Florida Condo Had Major Structural Damage Before It Collapsed', 26 June 2021",
+    "NPR, 'Timeline: What We Know So Far About What Led Up To The Surfside Condo Collapse', 29 June 2021",
+    "NIST, 'NIST Releases Technical Findings on What Caused the 2021 Partial Collapse of Champlain Towers South', 22 June 2026"
+  ]
+}

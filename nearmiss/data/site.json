@@ -1,0 +1,49 @@
+{
+  "company": "Norvale Industries",
+  "site": "Eastport Plant",
+  "description": "Fictional mid-size chemical processing plant, three shifts, about 240 workers.",
+  "safety_manager": "Maria Okafor",
+  "operations_manager": "Daniel Reyes",
+  "areas": {
+    "U100": {
+      "name": "Unit 100 Feed and Pump House",
+      "supervisor": "Unit 100 shift supervisor"
+    },
+    "U200": {
+      "name": "Unit 200 Reaction",
+      "supervisor": "Unit 200 shift supervisor"
+    },
+    "U300": {
+      "name": "Unit 300 Separation",
+      "supervisor": "Unit 300 shift supervisor"
+    },
+    "TF": {
+      "name": "Tank Farm",
+      "supervisor": "Tank farm shift supervisor"
+    },
+    "LB": {
+      "name": "Loading Bay",
+      "supervisor": "Loading bay supervisor"
+    },
+    "UT": {
+      "name": "Utilities",
+      "supervisor": "Utilities shift supervisor"
+    },
+    "WH": {
+      "name": "Warehouse",
+      "supervisor": "Warehouse supervisor"
+    },
+    "WS": {
+      "name": "Maintenance Workshop",
+      "supervisor": "Workshop supervisor"
+    },
+    "CB": {
+      "name": "Control Building",
+      "supervisor": "Control room shift lead"
+    },
+    "YD": {
+      "name": "Yard and Gates",
+      "supervisor": "Site services supervisor"
+    }
+  }
+}

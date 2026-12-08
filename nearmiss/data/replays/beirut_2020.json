@@ -1,0 +1,91 @@
+{
+  "case_id": "beirut",
+  "title": "Beirut port explosion, 2020",
+  "place": "Port of Beirut, Lebanon",
+  "decision_maker": "The judges, ministers and port officials who received the letters",
+  "asset": {"id": "HANGAR-12", "name": "2,750 tonnes of ammonium nitrate stored in Hangar 12", "criticality": "A",
+            "area": "Port of Beirut", "supervisor": "Port and customs authorities"},
+  "event": {
+    "date": "4 August 2020",
+    "time": "2020-08-04T15:08:00+00:00",
+    "what_happened": "The ammonium nitrate in Hangar 12 exploded at about 6:08 p.m. local time after a fire in the warehouse.",
+    "deaths": 218,
+    "injured": "about 7,000"
+  },
+  "warnings": [
+    {
+      "time": "2014-02-21T09:00:00+00:00", "time_label": "21 February 2014",
+      "from": "Col. Joseph Skaf, customs officer",
+      "text": "Warned that the ship's cargo was \"highly dangerous and explosive Ammonium Nitrates that threaten public safety\".",
+      "is_direct_quote": true, "hazard_type": "hazardous_storage",
+      "what_actually_happened": "The cargo stayed on the impounded ship. In October 2014 it was moved into Hangar 12.",
+      "source": "Human Rights Watch, 'They Killed Us from the Inside', 2021"
+    },
+    {
+      "time": "2014-10-27T09:00:00+00:00", "time_label": "October 2014",
+      "from": "Nehme Brax, head of the customs manifest department",
+      "text": "Asked for the material to be dealt with \"to avoid any potential disaster resulting from the ignition of the material\".",
+      "is_direct_quote": true, "hazard_type": "hazardous_storage",
+      "what_actually_happened": "No removal. Human Rights Watch reports he repeated the warning in 2015, 2016 and 2018.",
+      "source": "Human Rights Watch, 2021"
+    },
+    {
+      "time": "2014-12-05T09:00:00+00:00", "time_label": "5 December 2014",
+      "from": "Director of customs, letter to the urgent matters judge",
+      "text": "Asked the judge to order the ammonium nitrate re-exported or sold.",
+      "is_direct_quote": false, "hazard_type": "hazardous_storage",
+      "what_actually_happened": "No order to remove it. Requests were declined on procedural grounds.",
+      "source": "Human Rights Watch, 2021; Al Jazeera, 5 August 2020"
+    },
+    {
+      "time": "2015-05-06T09:00:00+00:00", "time_label": "6 May 2015",
+      "from": "Director of customs, letter to the urgent matters judge",
+      "text": "Repeated the request to re-export or sell the ammonium nitrate.",
+      "is_direct_quote": false, "hazard_type": "hazardous_storage",
+      "what_actually_happened": "No removal.",
+      "source": "Al Jazeera, 5 August 2020"
+    },
+    {
+      "time": "2016-05-20T09:00:00+00:00", "time_label": "20 May 2016",
+      "from": "Director of customs, letter to the urgent matters judge",
+      "text": "Repeated the request, citing \"the serious danger of keeping these goods in the hangar in unsuitable climatic conditions\".",
+      "is_direct_quote": true, "hazard_type": "hazardous_storage",
+      "what_actually_happened": "No removal.",
+      "source": "Al Jazeera, 5 August 2020 (the quote is from one of the 2016 letters)"
+    },
+    {
+      "time": "2016-10-13T09:00:00+00:00", "time_label": "13 October 2016",
+      "from": "Director of customs, letter to the urgent matters judge",
+      "text": "Repeated the request to re-export or sell the ammonium nitrate.",
+      "is_direct_quote": false, "hazard_type": "hazardous_storage",
+      "what_actually_happened": "No removal.",
+      "source": "Al Jazeera, 5 August 2020"
+    },
+    {
+      "time": "2017-10-27T09:00:00+00:00", "time_label": "27 October 2017",
+      "from": "Director general of customs, letter to the urgent matters judge",
+      "text": "Repeated the request to re-export or sell the ammonium nitrate.",
+      "is_direct_quote": false, "hazard_type": "hazardous_storage",
+      "what_actually_happened": "No removal.",
+      "source": "Al Jazeera, 5 August 2020; Human Rights Watch dates the last customs letter to 28 December 2017"
+    },
+    {
+      "time": "2020-07-20T09:00:00+00:00", "time_label": "20 July 2020",
+      "from": "State Security, report sent to the President and the Prime Minister",
+      "text": "Warned that the 2,750 tonnes of ammonium nitrate in the port could destroy the city if it exploded, and that the hangar was not secure.",
+      "is_direct_quote": false, "hazard_type": "hazardous_storage", "safeguard_bypassed": true,
+      "what_actually_happened": "Fifteen days later the material exploded.",
+      "source": "Reuters via Al Jazeera, 11 August 2020; Human Rights Watch, 2021"
+    }
+  ],
+  "honest_limits": [
+    "This replay applies today's NearMiss rules to warnings that are on the public record. It shows when a repeated, unanswered warning would have been forced in front of a named decision-maker. It does not prove the explosion would have been prevented.",
+    "Sources differ on the exact dates of the customs letters. Al Jazeera lists six letters from 27 June 2014 to 27 October 2017. Human Rights Watch counts at least six between 5 December 2014 and 28 December 2017. The replay uses dates both sources support.",
+    "What ignited the material is still disputed."
+  ],
+  "sources": [
+    "Human Rights Watch, 'They Killed Us from the Inside: An Investigation into the August 4 Beirut Blast', 3 August 2021",
+    "Al Jazeera, 'Beirut explosion: Officials long warned of risk', 5 August 2020",
+    "Reuters via Al Jazeera, 'Lebanon's leaders warned in July about explosives at port', 11 August 2020"
+  ]
+}

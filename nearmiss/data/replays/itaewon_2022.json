@@ -1,0 +1,117 @@
+{
+  "case_id": "itaewon",
+  "title": "Itaewon crowd crush, Seoul, 2022",
+  "place": "Itaewon, Seoul, South Korea",
+  "decision_maker": "The police emergency (112) control room",
+  "asset": {"id": "ITAEWON-ALLEY", "name": "Crowding in the alleys beside the Hamilton Hotel, Itaewon", "criticality": "A",
+            "area": "Itaewon, Seoul", "supervisor": "Seoul police"},
+  "event": {
+    "date": "29 October 2022",
+    "time": "2022-10-29T13:15:00+00:00",
+    "what_happened": "A crowd crush in a narrow sloping alley beside the Hamilton Hotel. The fire service received its first calls at about 10:15 p.m.",
+    "deaths": 159,
+    "injured": "about 196"
+  },
+  "warnings": [
+    {
+      "time": "2022-10-29T09:34:00+00:00", "time_label": "6:34 p.m.",
+      "from": "112 caller near the Hamilton Hotel alley",
+      "text": "\"That alley is really dangerous right now ... people keep coming up, it's gonna be crushed. I barely made it to get out but it's too crowded. I think you should control it.\"",
+      "is_direct_quote": true, "hazard_type": "crowd_density",
+      "what_actually_happened": "Officers were sent, then the case was closed without crowd control being put in place.",
+      "source": "Police transcript, translation by BBC News, 2 November 2022; Yonhap via Al Jazeera"
+    },
+    {
+      "time": "2022-10-29T11:09:00+00:00", "time_label": "8:09 p.m.",
+      "from": "112 caller near Itaewon Station exit 3",
+      "text": "Said people could not move, were being pushed, and were getting hurt.",
+      "is_direct_quote": false, "hazard_type": "crowd_density", "immediate_danger": true,
+      "what_actually_happened": "Handled as a separate call.",
+      "source": "Police transcripts released 1 November 2022, published by SBS"
+    },
+    {
+      "time": "2022-10-29T11:33:00+00:00", "time_label": "8:33 p.m.",
+      "from": "112 caller at the three-way intersection",
+      "text": "Said people were on the ground and an accident might happen. Offered to send video.",
+      "is_direct_quote": false, "hazard_type": "crowd_density", "immediate_danger": true,
+      "what_actually_happened": "Handled as a separate call.",
+      "source": "Police transcripts released 1 November 2022, published by SBS"
+    },
+    {
+      "time": "2022-10-29T11:53:00+00:00", "time_label": "8:53 p.m.",
+      "from": "112 caller outside a bar in the alley",
+      "text": "Said people were going to get crushed and that this was not a prank call.",
+      "is_direct_quote": false, "hazard_type": "crowd_density",
+      "what_actually_happened": "Handled as a separate call.",
+      "source": "Police transcripts released 1 November 2022, published by SBS"
+    },
+    {
+      "time": "2022-10-29T12:00:00+00:00", "time_label": "9:00 p.m.",
+      "from": "112 caller outside the same bar",
+      "text": "Said the crowd was on the verge of a big accident and asked for an emergency dispatch.",
+      "is_direct_quote": false, "hazard_type": "crowd_density", "immediate_danger": true,
+      "what_actually_happened": "Handled as a separate call.",
+      "source": "Police transcripts released 1 November 2022, published by SBS"
+    },
+    {
+      "time": "2022-10-29T12:02:00+00:00", "time_label": "9:02 p.m.",
+      "from": "112 caller on the main street",
+      "text": "Said an accident might happen and that someone would die.",
+      "is_direct_quote": false, "hazard_type": "crowd_density",
+      "what_actually_happened": "Handled as a separate call.",
+      "source": "Police transcripts released 1 November 2022, published by SBS"
+    },
+    {
+      "time": "2022-10-29T12:07:00+00:00", "time_label": "9:07 p.m.",
+      "from": "112 caller by the bar alley",
+      "text": "Said people might get crushed and asked for crowd control and a one-way system.",
+      "is_direct_quote": false, "hazard_type": "crowd_density",
+      "what_actually_happened": "Handled as a separate call.",
+      "source": "Police transcripts released 1 November 2022, published by SBS"
+    },
+    {
+      "time": "2022-10-29T12:10:00+00:00", "time_label": "9:10 p.m.",
+      "from": "112 caller near Itaewon Station",
+      "text": "Said everyone there was going to get crushed.",
+      "is_direct_quote": false, "hazard_type": "crowd_density",
+      "what_actually_happened": "Handled as a separate call.",
+      "source": "Police transcripts released 1 November 2022, published by SBS"
+    },
+    {
+      "time": "2022-10-29T12:51:00+00:00", "time_label": "9:51 p.m.",
+      "from": "112 caller outside a club",
+      "text": "Asked police to come quickly and control the crowd.",
+      "is_direct_quote": false, "hazard_type": "crowd_density",
+      "what_actually_happened": "Handled as a separate call.",
+      "source": "Police transcripts released 1 November 2022, published by SBS"
+    },
+    {
+      "time": "2022-10-29T13:00:00+00:00", "time_label": "10:00 p.m.",
+      "from": "112 caller in the alley",
+      "text": "Asked police to come and control the crowd because people would get crushed.",
+      "is_direct_quote": false, "hazard_type": "crowd_density",
+      "what_actually_happened": "Handled as a separate call.",
+      "source": "Police transcripts released 1 November 2022, published by SBS"
+    },
+    {
+      "time": "2022-10-29T13:11:00+00:00", "time_label": "10:11 p.m.",
+      "from": "112 caller in the back alley",
+      "text": "Said they were going to be crushed. Screams can be heard on the call.",
+      "is_direct_quote": false, "hazard_type": "crowd_density", "immediate_danger": true,
+      "what_actually_happened": "About four minutes later the fire service received its first calls about people being crushed.",
+      "source": "Police transcripts released 1 November 2022, published by SBS; Reuters"
+    }
+  ],
+  "honest_limits": [
+    "Police sent officers to four of the eleven calls and took no action on the other seven, according to Yonhap. Each call was handled on its own.",
+    "The callers were in slightly different spots in the same few streets. The replay treats them as one place, the way a dispatcher looking at a map would.",
+    "This replay applies today's NearMiss rules to calls on the public record. It shows when repeated warnings about one place would have been joined up and forced in front of a decision-maker. It does not prove the crush would have been prevented.",
+    "Only the first call is quoted word for word. The others are short summaries of the published transcripts. The official death toll rose from 156 to 159."
+  ],
+  "sources": [
+    "Korean National Police Agency, transcripts of eleven 112 calls, released 1 November 2022 and published by SBS",
+    "BBC News, 'Itaewon crush: First emergency call came hours before crush', 2 November 2022",
+    "Yonhap via Al Jazeera, 'S Korea police stations raided in probe of Halloween crush deaths', 2 November 2022",
+    "Al Jazeera, 'South Korea response to Halloween crowd crush inadequate', 1 November 2022"
+  ]
+}

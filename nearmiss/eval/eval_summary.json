@@ -1,0 +1,9 @@
+{
+  "cases": 34,
+  "verdict_exact": 33,
+  "asset_id_exact": 34,
+  "hazard_type_exact": 33,
+  "facts_exact": 34,
+  "avg_seconds": 3.9,
+  "total_tokens": 78209
+}

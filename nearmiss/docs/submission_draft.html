@@ -1,0 +1,155 @@
+<!doctype html><html><head><meta charset="utf-8"><title>NearMiss · Submission draft</title><style>
+@font-face{font-family:Aptos;font-weight:400;src:url("file:///Applications/Microsoft%20PowerPoint.app/Contents/Resources/DFonts/Aptos.ttf")}
+@font-face{font-family:Aptos;font-weight:600;src:url("file:///Applications/Microsoft%20PowerPoint.app/Contents/Resources/DFonts/Aptos-SemiBold.ttf")}
+@font-face{font-family:Aptos;font-weight:700;src:url("file:///Applications/Microsoft%20PowerPoint.app/Contents/Resources/DFonts/Aptos-Bold.ttf")}
+@font-face{font-family:Aptos;font-style:italic;src:url("file:///Applications/Microsoft%20PowerPoint.app/Contents/Resources/DFonts/Aptos-Italic.ttf")}
+@page{size:A4;margin:13mm 14mm 14mm}
+body{font-family:Aptos,sans-serif;color:#1F2937;font-size:10pt;line-height:1.38;margin:0}
+h1{font-size:22pt;margin:0 0 1.5mm;color:#111827}
+.kick{font-weight:600;font-size:9pt;letter-spacing:2px;color:#7F1D2D;text-transform:uppercase}
+.lead{color:#4B5563;font-size:10.5pt;margin:0 0 4mm}
+h2{font-size:13pt;color:#7F1D2D;margin:5mm 0 2mm;padding-top:2mm;border-top:1px solid #EBCDD2}
+table{width:100%;border-collapse:collapse;margin:0 0 4mm}
+td,th{vertical-align:top;text-align:left;padding:1.6mm 2.2mm;border-bottom:1px solid #E5E7EB}
+th{font-size:8.5pt;letter-spacing:1px;color:#6B7280;text-transform:uppercase;font-weight:600}
+td.t{width:17mm;font-weight:700;color:#7F1D2D;white-space:nowrap}
+td.s{width:50mm;color:#4B5563;font-size:9pt}
+td.say{font-size:10.5pt;color:#111827}
+td.say i{color:#6B7280;font-size:9.5pt}
+tr{page-break-inside:avoid}
+.part{background:#FBF3F4}
+.part td{font-weight:700;color:#7F1D2D;font-size:9pt;letter-spacing:1px;text-transform:uppercase;padding:1.6mm 2.5mm}
+.gold{color:#A16207;font-weight:600}
+ol,ul{margin:0 0 3mm;padding-left:6mm}
+li{margin:0 0 1.2mm}
+code{font-family:Menlo,monospace;font-size:8.8pt;background:#F3F4F6;padding:0.3mm 1.2mm;border-radius:1mm}
+.box{border:1px solid #EFD9A3;background:#FEF8EA;border-radius:2mm;padding:2.2mm 3.5mm;margin:0 0 3mm}
+.files td{padding:1.6mm 2.5mm}
+.files td:first-child{width:62mm;font-weight:600}
+.small{font-size:9pt;color:#6B7280}
+.break{page-break-before:always}
+
+h1{font-size:20pt} h2{font-size:13pt} p{margin:0 0 2.5mm} ul,ol{margin:0 0 2.5mm} li{margin:0 0 1mm}</style></head><body><div class="kick">NearMiss · Microsoft Agent-a-thon · Level 3 Architect</div><h1>Submission text (draft)</h1>
+<p>This is a draft. The rules require your own work and your own words, so rewrite it as you would explain it, and change
+anything that isn't true for you. The rules ask for:</p>
+<ul>
+<li>the problem;</li>
+<li>the expected impact;</li>
+<li>how it was built with Microsoft Foundry;</li>
+<li>purpose and audience;</li>
+<li>a build and refinement summary;</li>
+<li>screenshots or example interactions;</li>
+<li>lessons learned.</li>
+</ul>
+<hr />
+<h2>NearMiss: no safety warning goes unanswered</h2>
+<p><strong>The problem.</strong> The ILO estimates 2.93 million people die from work every year, and 395 million more are injured. Before the
+worst accidents, someone usually warned. In Seoul in 2022, eleven emergency calls about the same alley came in over four
+hours before the Itaewon crush; each was handled alone. In Beirut, customs officials wrote at least six letters about the
+ammonium nitrate before it exploded in 2020. Workplaces collect thousands of hazard reports, but nobody joins them up,
+nobody owns them, and workers stop reporting when nothing happens.</p>
+<p><strong>Who it's for.</strong> Workers on any industrial site, port, plant or construction site, and the safety managers who must act on
+what they report.</p>
+<p><strong>What it does.</strong></p>
+<ul>
+<li><strong>For the worker:</strong> they report a hazard in seconds by voice, photo or text, in their own language, without needing to
+    know the equipment number. If something is unclear, NearMiss asks one question. The worker is told straight away whether
+    this is a repeat and who has been alerted. Later they see what was done.</li>
+<li>
+<p><strong>For the manager:</strong> they see every open warning, most urgent first, with:</p>
+<ul>
+<li>the earlier reports about the same equipment;</li>
+<li>a score built from fixed rules;</li>
+<li>a real disaster with the same warning signs.</li>
+</ul>
+<p>They approve a stop-work, downgrade it with a reason, or close it with the fix, under their own name.</p>
+</li>
+</ul>
+<p><strong>How it's built with Microsoft Foundry.</strong></p>
+<ul>
+<li><strong>Six Foundry agents, each with one job and only its own tools:</strong><ul>
+<li>The Intake agent reads speech, text and photos.</li>
+<li>The Pattern agent files the report in an exact engine through an OpenAPI tool.</li>
+<li>The Precedent agent searches a knowledge base of public investigation summaries and the site rules with File Search.</li>
+<li>The Brief agent writes the manager's decision brief using Foundry memory of past decisions and standing instructions.</li>
+<li>The Recorder agent records decisions.</li>
+<li>The Replay agent runs real disasters through the same rules.</li>
+</ul>
+</li>
+<li><strong>The engine is code, not AI:</strong> it links reports and scores them, so the same report always gets the same answer.</li>
+<li><strong>Hosting:</strong> the website and engine run on Azure Functions and call Foundry with a managed identity.</li>
+<li><strong>Voice:</strong> Azure AI Speech, with language detection and a multilingual neural voice.</li>
+<li><strong>Quality:</strong> every run is traced in Application Insights, and quality is measured with Foundry evaluations.</li>
+<li><strong>Safety:</strong><ul>
+<li>A person makes every stop-work decision.</li>
+<li>Prompt Shields and code checks stop anyone talking the AI out of a risk.</li>
+</ul>
+</li>
+</ul>
+<p><strong>Expected impact.</strong> Repeated warnings become visible the moment the second one arrives, with an owner and a deadline. In
+replays of real public records, NearMiss's rules would have demanded action:</p>
+<ul>
+<li>at Itaewon: at call 3, 1 hour 42 minutes before the crush;</li>
+<li>at Beirut: at the third warning, in December 2014, more than five years before the explosion.</li>
+</ul>
+<p>These replays show when the warnings would have been joined up and forced to a decision-maker. They do not prove the
+disasters would have been prevented.</p>
+<p><strong>Build and refinement.</strong></p>
+<ul>
+<li><strong>First design:</strong> one coordinator agent calling the others. It stalled whenever a tool call took more than a few seconds,
+    so I moved the orchestration into code.</li>
+<li><strong>Foundry workflow:</strong> I then built it as a Foundry visual workflow. Microsoft retired those on 1 December 2026, so I
+    rebuilt the flow as a code-based workflow in Microsoft Agent Framework. It connects the six Foundry agents with
+    conditional routing and two human-in-the-loop pauses, and is shown in DevUI.</li>
+<li><strong>Evaluation:</strong> 34 test reports, including attempts to trick the AI.<ul>
+<li><strong>Run 1, 31/34.</strong> The AI treated a missing lock and missing toe boards as "safety device removed" and over-scored them.</li>
+<li><strong>Run 2, 30/34.</strong> Prompt Shields blocked one trick report, which would have lost a real gas leak, so I added a fallback
+    that strips the instruction and files the hazard anyway. This run also showed the yes/no judgements varying between
+    runs, and one of my own expected answers was inconsistent.</li>
+<li><strong>Run 3, 33/34.</strong> I tightened the definitions and fixed my test answer.</li>
+<li><strong>Run 4, 33/34</strong>, with equipment 34/34. The equipment lookup now returns both options when a tag number and a name
+    disagree, so the agent decides from the meaning.</li>
+</ul>
+</li>
+</ul>
+<p><strong>Example interaction.</strong></p>
+<ul>
+<li>Worker (voice): "Night shift. Strong gas smell near the condensate pump again. The safety valve is still off for testing,
+    and the day shift didn't know."</li>
+<li>NearMiss: "Which condensate pump: A (P-101) or B (P-102)?" Worker: "Pump A."</li>
+<li>NearMiss: "Report NM-1001 received. This is serious: work on P-101 must stop now and be made safe. This is report number 3
+    about P-101, so it is now a pattern, not a one-off. The Unit 100 shift supervisor and the Safety Manager have been
+    alerted. Thank you for reporting it."</li>
+<li>The manager's brief names Piper Alpha 1988 as the precedent (a safety valve removed and the next shift not told).
+    The Safety Manager approves the stop-work.</li>
+</ul>
+<p><strong>Lessons learned.</strong></p>
+<ul>
+<li>Keep numbers and verdicts in code. Let the AI read, ask and explain.</li>
+<li>Evaluation found problems I would not have seen by trying it myself, including a mistake in my own test answers.</li>
+<li>Security has to assume someone will try to talk the system out of a risk.</li>
+<li>The hardest part was not the agents. It was deciding what counts as "the same equipment" and "a safety device missing".</li>
+</ul>
+<p><strong>Honest limits.</strong></p>
+<ul>
+<li>The plant and its report history are invented; the disasters, warnings and investigations are real and sourced.</li>
+<li>Manager sign-in uses personal codes because my university directory does not allow the app registration that Microsoft
+    Entra sign-in needs.</li>
+</ul>
+<p><strong>Sources and credits.</strong></p>
+<ul>
+<li>Opening footage: BBC News, "South Korea crush: Police admit inadequate response" (1 November 2022),
+    https://youtu.be/eSlbObER_Fo, including crowd video by @seoul_4k.</li>
+<li>Itaewon calls: police emergency (112) call transcripts released on 1 November 2022, as reported by BBC News.</li>
+<li>Other disasters: the public investigation reports listed in the project's knowledge base.</li>
+</ul>
+<h2>Screenshots to take</h2>
+<ol>
+<li>Worker phone: the follow-up question, then the red ACT NOW card.</li>
+<li>Manager desk: the open report with pattern, score bars and brief.</li>
+<li>Manager desk: the Itaewon replay timeline.</li>
+<li>Foundry: Agents list with the six NearMiss agents.</li>
+<li>Foundry: Evaluations, <code>nearmiss-report-accuracy</code>.</li>
+<li>Foundry: a trace of one report.</li>
+<li>The red "tried to instruct the AI" box.</li>
+</ol></body></html>

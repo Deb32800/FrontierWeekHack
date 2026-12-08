@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#111111">
+<title>NearMiss · Eastport Plant</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f4f2ee;--card:#fff;--ink:#141414;--ink2:#5c5850;--line:#e3dfd7;--black:#111;--yellow:#ffc72c;
+  --act:#c62828;--esc:#d9480f;--watch:#9a6a00;--log:#6b6b6b;--ok:#1e7b3a}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%}
+body{font-family:"IBM Plex Sans",system-ui,sans-serif;color:var(--ink);background:#000;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer}
+.app{max-width:480px;margin:0 auto;height:100dvh;display:flex;flex-direction:column;background:var(--paper)}
+.bar{background:var(--black);color:#fff;height:54px;display:flex;align-items:center;gap:10px;padding:0 16px;flex:none}
+.bar b{font-size:17px;font-weight:700;letter-spacing:-.2px}
+.bar .site{margin-left:auto;font-size:13px;color:#b9b4aa}
+.seg{display:flex;gap:4px;margin:12px 16px 0;padding:4px;background:#e8e4dc;border-radius:10px;flex:none}
+.seg button{flex:1;border:0;background:none;padding:9px 0;border-radius:7px;font-weight:600;font-size:14px;color:var(--ink2)}
+.seg button[aria-selected=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.count{display:inline-block;min-width:20px;margin-left:6px;padding:0 6px;border-radius:10px;background:var(--black);color:#fff;font-size:12px;line-height:20px}
+main{flex:1;overflow-y:auto;padding:8px 16px 16px}
+.hero{text-align:center;padding:36px 8px 8px}
+.eyebrow{font:500 12px "IBM Plex Mono",monospace;letter-spacing:1.2px;text-transform:uppercase;color:var(--ink2);margin:0}
+.hero h1{font-size:30px;line-height:1.15;margin:10px 0 10px;letter-spacing:-.6px}
+.hero .lead{color:var(--ink2);font-size:16px;line-height:1.45;margin:0 auto;max-width:300px}
+.bigmic{width:132px;height:132px;border-radius:50%;border:0;background:var(--yellow);margin:34px auto 12px;display:grid;place-items:center;box-shadow:0 0 0 10px rgba(255,199,44,.22)}
+.bigmic.live{background:var(--act);color:#fff;animation:ring 1.3s infinite}
+@keyframes ring{0%{box-shadow:0 0 0 0 rgba(198,40,40,.45)}100%{box-shadow:0 0 0 26px rgba(198,40,40,0)}}
+.miclabel{font-weight:600;font-size:15px}
+.alt{margin-top:18px;color:var(--ink2);font-size:14px}
+.alt button{border:0;background:none;color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:3px;padding:6px}
+.thread{display:flex;flex-direction:column;gap:10px;padding-top:8px}
+.me{align-self:flex-end;max-width:85%;background:var(--black);color:#fff;border-radius:14px 14px 4px 14px;padding:10px 13px;font-size:15px;line-height:1.45;overflow-wrap:anywhere}
+.me img{display:block;width:100%;border-radius:9px;margin-bottom:8px}
+.ai{align-self:flex-start;max-width:88%;background:var(--card);border:1px solid var(--line);border-radius:14px 14px 14px 4px;padding:10px 13px;font-size:15px;line-height:1.45}
+.ai.q{font-weight:600}
+.ai.err{background:#fdf0ef;border-color:#f3c6c2;color:#8c1d18}
+.who{font:500 11px "IBM Plex Mono",monospace;color:var(--ink2);letter-spacing:.6px;text-transform:uppercase;margin:6px 0 -4px 2px}
+.live-text{color:var(--ink2);font-style:italic}
+.progress{align-self:stretch;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.bars{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.bars i{height:5px;border-radius:3px;background:#e8e4dc;position:relative;overflow:hidden}
+.bars i.done{background:var(--ink)}
+.bars i.run:after{content:"";position:absolute;inset:0;width:40%;background:var(--ink);animation:slide 1s ease-in-out infinite}
+@keyframes slide{from{transform:translateX(-100%)}to{transform:translateX(260%)}}
+.ptext{font-size:14px;color:var(--ink2);margin-top:9px}
+.result{align-self:stretch;background:var(--card);border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+.rtop{display:flex;align-items:center;padding:12px 16px;color:#fff}
+.rlabel{font-weight:700;font-size:20px;letter-spacing:.6px}
+.rid{margin-left:auto;font:500 13px "IBM Plex Mono",monospace;opacity:.9}
+.v-ACT{background:var(--act)} .v-ESC{background:var(--esc)} .v-WAT{background:var(--watch)} .v-LOG{background:var(--log)}
+.rbody{padding:14px 16px 16px}
+.requip{font:500 12px "IBM Plex Mono",monospace;color:var(--ink2);letter-spacing:.3px;text-transform:uppercase}
+.rmsg{font-size:16px;line-height:1.5;margin:8px 0 0}
+.hist{margin-top:16px;border-top:1px solid var(--line);padding-top:14px}
+.htitle{font-weight:700;font-size:15px}
+.htitle span{color:var(--act)}
+.htrack{position:relative;height:30px;margin:14px 10px 0}
+.htrack:before{content:"";position:absolute;left:0;right:0;top:14px;height:2px;background:var(--line)}
+.dot{position:absolute;top:7px;width:16px;height:16px;margin-left:-8px;border-radius:50%;border:3px solid var(--card);box-shadow:0 0 0 1px #cfc9bd}
+.dot.open{background:var(--esc)} .dot.closed{background:#b5afa4} .dot.now{background:var(--ink);width:20px;height:20px;margin-left:-10px;top:5px}
+.hlabels{position:relative;height:18px;margin:2px 10px 0;font-size:12px;color:var(--ink2)}
+.hlabels span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.hlabels span:first-child{transform:none;left:-10px!important}
+.hlabels span:last-child{transform:translateX(-100%);left:calc(100% + 10px)!important;font-weight:700;color:var(--ink)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 14px 13px 18px;margin:10px 0;position:relative;overflow:hidden}
+.card:before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px}
+.card.ACT:before{background:var(--act)} .card.ESC:before{background:var(--esc)} .card.WAT:before{background:var(--watch)} .card.LOG:before{background:var(--log)}
+.ctop{display:flex;align-items:center;gap:8px}
+.ctop b{font-size:15px}
+.chip{margin-left:auto;font:600 11px "IBM Plex Mono",monospace;letter-spacing:.5px;padding:3px 8px;border-radius:6px;background:#ece8e0;white-space:nowrap}
+.chip.FIXED{background:#e3f1e6;color:var(--ok)} .chip.STOP-WORK{background:#fbe5e3;color:var(--act)}
+.card p{margin:6px 0 0;font-size:14px;line-height:1.45;color:var(--ink2)}
+.cmeta{font:500 11px "IBM Plex Mono",monospace;color:#8a857b;margin-top:8px}
+.empty{color:var(--ink2);text-align:center;padding:48px 24px;line-height:1.5}
+.gate{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;margin-top:28px;text-align:center}
+.gate h2{margin:0 0 6px;font-size:20px}
+.gate p{color:var(--ink2);margin:0 0 16px}
+.gate input{width:100%;padding:13px;border:1px solid var(--line);border-radius:10px;font:500 17px "IBM Plex Mono",monospace;text-align:center;text-transform:uppercase}
+.gate button{width:100%;margin-top:10px;border:0;border-radius:10px;padding:13px;background:var(--black);color:#fff;font-weight:600}
+.dock{flex:none;background:var(--card);border-top:1px solid var(--line);padding:10px 12px calc(10px + env(safe-area-inset-bottom))}
+.preview{display:flex;align-items:center;gap:10px;margin-bottom:8px;font-size:13px;color:var(--ink2)}
+.preview img{width:42px;height:42px;object-fit:cover;border-radius:8px}
+.preview button{margin-left:auto;border:0;background:none;color:var(--act);font-weight:600}
+.row{display:flex;align-items:flex-end;gap:8px}
+textarea{flex:1;min-width:0;resize:none;border:1px solid var(--line);border-radius:22px;padding:11px 16px;font:16px/1.35 "IBM Plex Sans",sans-serif;height:46px;max-height:120px;background:#faf9f6}
+textarea:focus{outline:none;border-color:var(--ink);background:#fff}
+.ib{width:46px;height:46px;border-radius:50%;border:0;display:grid;place-items:center;flex:none;background:#ece8e0}
+.ib.mic{background:var(--yellow)} .ib.send{background:var(--black);color:#fff}
+.ib.live{background:var(--act);color:#fff;animation:ring 1.3s infinite}
+.ib:disabled,.bigmic:disabled{opacity:.4;cursor:default}
+.anon{margin-top:8px;font-size:12px;color:var(--ink2);display:flex;align-items:center;gap:6px}
+.anon button{border:0;background:none;padding:0;text-decoration:underline;color:var(--ink);font-size:12px}
+.anon input{flex:1;border:1px solid var(--line);border-radius:8px;padding:6px 8px;font:13px "IBM Plex Sans",sans-serif}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="bar">
+    <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5" fill="#ffc72c"/><path d="M-2 14 10 2h5L3 14zm7 8L21 10v5l-7 7z" fill="#111"/></svg>
+    <b>NearMiss</b><span class="site">Eastport Plant</span>
+  </header>
+  <nav class="seg" role="tablist">
+    <button role="tab" id="tabReport" aria-selected="true">Report</button>
+    <button role="tab" id="tabMine" aria-selected="false">My reports<span class="count" id="mineCount" hidden>0</span></button>
+  </nav>
+
+  <main id="chat">
+    <section class="hero" id="hero">
+      <p class="eyebrow">Safety line</p>
+      <h1>What did you see?</h1>
+      <p class="lead">Say it in your own words and language. You don't need the equipment number.</p>
+      <button class="bigmic" id="bigMic" aria-label="Tap to talk"><svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+      <div class="miclabel" id="bigHint">Tap to talk</div>
+      <div class="alt"><button id="typeInstead">Type instead</button> · <button id="photoHero">Send a photo</button></div>
+    </section>
+    <div class="thread" id="thread" aria-live="polite"></div>
+  </main>
+  <main id="mine" hidden></main>
+
+  <footer class="dock" id="dock">
+    <div class="preview" id="preview" hidden><img id="previewImg" alt="Photo to send"><span>Photo ready to send</span><button id="dropPhoto">Remove</button></div>
+    <div class="row">
+      <button class="ib" id="photoBtn" aria-label="Add a photo"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></button>
+      <input type="file" id="photo" accept="image/*" capture="environment" class="sr" tabindex="-1">
+      <textarea id="text" rows="1" placeholder="Describe the hazard" aria-label="Describe the hazard"></textarea>
+      <button class="ib mic" id="action" aria-label="Talk"></button>
+    </div>
+    <div class="anon" id="anon"><span id="anonText">Reports are anonymous.</span> <button id="nameBtn">Add your name</button><input id="who" maxlength="60" placeholder="Your name" hidden></div>
+  </footer>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/microsoft-cognitiveservices-speech-sdk@1.40.0/distrib/browser/microsoft.cognitiveservices.speech.sdk.bundle-min.js"></script>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const store = {
+    get(k, d) { try { const v = JSON.parse(localStorage.getItem(k)); return v ?? d; } catch { return d; } },
+    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
+  };
+  const ICON = {
+    mic: '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>',
+    send: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h13M13 6l6 6-6 6"/></svg>'
+  };
+  const LABEL = {"ACT NOW": ["ACT", "STOP WORK"], "ESCALATE": ["ESC", "ESCALATED"], "WATCH": ["WAT", "WILL BE FIXED"], "LOG": ["LOG", "RECORDED"]};
+  const STATUS = {"FIXED": "Fixed", "STOP-WORK": "Work stopped", "ACTION AGREED": "Action agreed", "REVIEWED": "Reviewed", "OPEN": "Open"};
+
+  const params = new URLSearchParams(location.search);
+  if (params.get("site")) { store.set("nm_site", params.get("site").trim().toUpperCase()); history.replaceState(null, "", location.pathname); }
+  let site = store.get("nm_site", "");
+  let photo = null, pending = null, busy = false, speechCache = null, listening = null;
+  const thread = $("thread"), chat = $("chat"), mine = $("mine"), dock = $("dock"), ta = $("text");
+
+  function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function scroll() { chat.scrollTop = chat.scrollHeight; }
+  function add(node) { $("hero").hidden = true; thread.appendChild(node); scroll(); return node; }
+  function ai(text, cls) { add(el("div", "who", "NearMiss")); return add(el("div", "ai" + (cls ? " " + cls : ""), text)); }
+  function me(text, img) { const b = el("div", "me"); if (img) { const i = el("img"); i.src = img; i.alt = "Your photo"; b.appendChild(i); } if (text) b.appendChild(document.createTextNode(text)); return add(b); }
+  function shiftNow() { const h = new Date().getHours(); return h >= 6 && h < 14 ? "day" : h >= 14 && h < 22 ? "evening" : "night"; }
+
+  async function api(path, opts = {}) {
+    const tries = opts.retry ? 3 : 1;
+    let r;
+    for (let i = 0; ; i++) {
+      const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), opts.retry ? 25000 : 30000);
+      try {
+        r = await fetch("/api/app/" + path, {method: opts.body ? "POST" : "GET", keepalive: !!opts.keepalive, signal: ctl.signal,
+          headers: {"Content-Type": "application/json", "X-Site-Code": site}, body: opts.body ? JSON.stringify(opts.body) : undefined});
+        break;
+      } catch (e) {
+        if (i + 1 >= tries) throw new Error("The connection dropped. Please check your signal and send again.");
+        await new Promise(res => setTimeout(res, 1500));
+      } finally { clearTimeout(timer); }
+    }
+    let data = {}; try { data = await r.json(); } catch {}
+    if (r.status === 403) { store.set("nm_site", ""); site = ""; gate(); }
+    if (!r.ok) throw new Error(data.error || "Something went wrong. Please try again.");
+    return data;
+  }
+
+  function gate() {
+    $("hero").hidden = true; dock.hidden = true; thread.innerHTML = "";
+    const g = el("div", "gate");
+    g.append(el("h2", null, "Scan the NearMiss poster"), el("p", null, "Or type the site code printed under the QR code."));
+    const inp = el("input"); inp.placeholder = "SITE CODE"; inp.autocomplete = "off";
+    const go = el("button", null, "Open the safety line");
+    go.onclick = () => { if (inp.value.trim()) { site = inp.value.trim().toUpperCase(); store.set("nm_site", site); g.remove(); start(); } };
+    g.append(inp, go); thread.appendChild(g);
+  }
+  function start() { $("hero").hidden = false; dock.hidden = false; refreshMine(); }
+
+  function progress() {
+    const box = el("div", "progress"), bars = el("div", "bars"), t = el("div", "ptext", "Understanding your report…");
+    const segs = [el("i"), el("i"), el("i")]; segs.forEach(s => bars.appendChild(s)); box.append(bars, t); add(box);
+    return {
+      step(i, text) { segs.forEach((s, j) => s.className = j < i ? "done" : j === i ? "run" : ""); if (text) t.textContent = text; scroll(); },
+      remove() { box.remove(); }
+    };
+  }
+
+  async function send(raw, viaVoice) {
+    const text = (raw || "").trim();
+    if (busy || (!text && !photo)) return;
+    busy = true; setBusy(true);
+    me(text || (photo ? "" : ""), !pending && photo ? photo.thumb : null);
+    const body = pending ? {...pending, answer: text} : {text: text || "(photo only)", image: photo?.image, thumb: photo?.thumb};
+    body.reporter = $("who").value.trim(); body.shift = shiftNow();
+    clearPhoto();
+    const p = progress();
+    try {
+      p.step(0, "Understanding your report…");
+      const u = await api("understand", {body, retry: true});
+      if (u.question) {
+        p.remove(); pending = {text: body.text, image: body.image, thumb: body.thumb};
+        ai(u.question, "q");
+        busy = false; setBusy(false);
+        if (viaVoice) { await speak(u.question); listen(); }
+        return;
+      }
+      pending = null;
+      p.step(1, `Checking 90 days of reports on ${u.asset_id} ${u.asset_name}…`);
+      const f = await api("file", {body: {ticket: u.ticket}, retry: true});
+      p.step(2, "Scoring with the site safety rules…");
+      await new Promise(r => setTimeout(r, 350));
+      p.remove();
+      if (u.photo_finding) ai("In your photo: " + u.photo_finding);
+      result(f, u);
+      const ids = store.get("nm_mine", []);
+      if (f.receipt && !ids.includes(f.receipt)) { ids.unshift(f.receipt); store.set("nm_mine", ids.slice(0, 30)); }
+      refreshMine();
+      api("prepare", {body: {report_id: f.report_id}, keepalive: true}).catch(() => {});
+      if (viaVoice) speak(f.worker_reply);
+    } catch (e) {
+      p.remove(); ai(e.message, "err");
+    } finally { busy = false; setBusy(false); }
+  }
+
+  function result(f, u) {
+    const [cls, label] = LABEL[f.verdict] || ["LOG", f.verdict];
+    const card = el("div", "result");
+    const top = el("div", "rtop v-" + cls); top.append(el("span", "rlabel", label), el("span", "rid", f.report_id));
+    const body = el("div", "rbody");
+    body.append(el("div", "requip", `${u.asset_id} · ${u.asset_name}`), el("p", "rmsg", f.worker_reply));
+    const hist = f.history || [];
+    if (hist.length) {
+      const h = el("div", "hist"), open = hist.filter(x => x.status === "open").length;
+      const title = el("div", "htitle", `Reported ${hist.length + 1} times`);
+      if (open) { const s = el("span", null, ` · ${open} never answered`); title.appendChild(s); }
+      const track = el("div", "htrack"), labels = el("div", "hlabels");
+      const all = [...hist.map(x => ({...x, cls: x.status, txt: x.age.replace(" earlier", " ago")})), {cls: "now", txt: "Now"}];
+      all.forEach((x, i) => {
+        const left = (all.length === 1 ? 100 : i / (all.length - 1) * 100) + "%";
+        const d = el("span", "dot " + x.cls); d.style.left = left; d.title = x.txt; track.appendChild(d);
+        const l = el("span", null, x.txt); l.style.left = left; labels.appendChild(l);
+      });
+      h.append(title, track, labels); body.appendChild(h);
+    }
+    card.append(top, body); add(card);
+  }
+
+  function setBusy(b) { ["action", "photoBtn", "bigMic"].forEach(id => $(id).disabled = b); }
+  function setAction() { const typing = ta.value.trim().length > 0; const a = $("action"); a.className = "ib " + (typing ? "send" : "mic"); a.innerHTML = typing ? ICON.send : ICON.mic; a.setAttribute("aria-label", typing ? "Send" : "Talk"); }
+  ta.addEventListener("input", () => { ta.style.height = "46px"; ta.style.height = Math.min(ta.scrollHeight, 120) + "px"; setAction(); });
+  ta.addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); $("action").click(); } });
+  $("action").onclick = () => { if (ta.value.trim() || photo) { const t = ta.value; ta.value = ""; ta.style.height = "46px"; setAction(); send(t, false); } else listen(); };
+  $("typeInstead").onclick = () => ta.focus();
+
+  $("photoBtn").onclick = $("photoHero").onclick = () => $("photo").click();
+  $("photo").onchange = async e => {
+    const file = e.target.files[0]; e.target.value = "";
+    if (!file) return;
+    const img = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = URL.createObjectURL(file); });
+    const shrink = (max, q) => { const k = Math.min(1, max / Math.max(img.width, img.height)); const c = document.createElement("canvas"); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k); c.getContext("2d").drawImage(img, 0, 0, c.width, c.height); return c.toDataURL("image/jpeg", q); };
+    photo = {image: shrink(1280, .82), thumb: shrink(480, .72)};
+    $("previewImg").src = photo.thumb; $("preview").hidden = false;
+    const a = $("action"); a.className = "ib send"; a.innerHTML = ICON.send;
+    ta.placeholder = "Add a few words about the photo"; ta.focus();
+  };
+  $("dropPhoto").onclick = clearPhoto;
+  function clearPhoto() { photo = null; $("preview").hidden = true; ta.placeholder = "Describe the hazard"; setAction(); }
+
+  $("who").value = store.get("nm_name", "");
+  function nameUi() { const n = $("who").value.trim(); $("anonText").textContent = n ? `Reporting as ${n}.` : "Reports are anonymous."; $("nameBtn").textContent = n ? "Change" : "Add your name"; }
+  $("nameBtn").onclick = () => { $("who").hidden = false; $("nameBtn").hidden = true; $("who").focus(); };
+  $("who").addEventListener("change", () => { store.set("nm_name", $("who").value.trim()); $("who").hidden = true; $("nameBtn").hidden = false; nameUi(); });
+  nameUi();
+
+  async function speechConfig() {
+    if (!window.SpeechSDK) throw new Error("Voice isn't available in this browser. Please type instead.");
+    if (!speechCache || Date.now() - speechCache.at > 8 * 60 * 1000) speechCache = {at: Date.now(), ...(await api("speech-token"))};
+    const cfg = SpeechSDK.SpeechConfig.fromAuthorizationToken(speechCache.token, speechCache.region);
+    cfg.speechSynthesisVoiceName = "en-US-AvaMultilingualNeural";
+    cfg.setProperty(SpeechSDK.PropertyId.SpeechServiceConnection_InitialSilenceTimeoutMs, "8000");
+    cfg.setProperty(SpeechSDK.PropertyId.SpeechServiceConnection_EndSilenceTimeoutMs, "1400");
+    return cfg;
+  }
+  async function speak(text) {
+    try {
+      const cfg = await speechConfig(), player = new SpeechSDK.SpeakerAudioDestination();
+      const synth = new SpeechSDK.SpeechSynthesizer(cfg, SpeechSDK.AudioConfig.fromSpeakerOutput(player));
+      await new Promise(res => { player.onAudioEnd = () => res(); synth.speakTextAsync(text, () => synth.close(), () => { synth.close(); res(); }); setTimeout(res, 30000); });
+    } catch {}
+  }
+  function micState(on, hint) {
+    $("bigMic").classList.toggle("live", on); $("action").classList.toggle("live", on);
+    $("bigHint").textContent = hint || (on ? "Listening… speak now" : "Tap to talk");
+  }
+  async function listen() {
+    if (busy) return;
+    if (listening) { listening.stopContinuousRecognitionAsync?.(); return; }
+    try {
+      const cfg = await speechConfig();
+      const auto = SpeechSDK.AutoDetectSourceLanguageConfig.fromLanguages(["en-US", "hi-IN", "ja-JP", "es-ES"]);
+      const rec = SpeechSDK.SpeechRecognizer.FromConfig(cfg, auto, SpeechSDK.AudioConfig.fromDefaultMicrophoneInput());
+      listening = rec; micState(true);
+      let bubble = null;
+      rec.recognizing = (_, e) => { if (!bubble) { bubble = add(el("div", "me live-text")); } bubble.textContent = e.result.text + "…"; scroll(); };
+      rec.recognizeOnceAsync(r => {
+        rec.close(); listening = null; micState(false); if (bubble) bubble.remove();
+        if (r.reason === SpeechSDK.ResultReason.RecognizedSpeech && r.text) send(r.text, true);
+        else micState(false, "I didn't catch that. Tap and try again.");
+      }, err => { rec.close(); listening = null; micState(false, "Microphone problem. Please type instead."); if (bubble) bubble.remove(); });
+    } catch (e) { listening = null; micState(false, e.message); }
+  }
+  $("bigMic").onclick = () => listen();
+
+  async function refreshMine() {
+    let ids = store.get("nm_mine", []);
+    const count = n => { $("mineCount").hidden = !n; $("mineCount").textContent = n; };
+    if (!ids.length) {
+      count(0);
+      if (!mine.hidden) { mine.innerHTML = ""; mine.appendChild(el("div", "empty", "Reports you send from this phone appear here, with what was done about them.")); }
+      return;
+    }
+    try {
+      const d = await api("mine?ids=" + encodeURIComponent(ids.join(",")));
+      const found = new Set(d.reports.map(r => r.id));
+      ids = ids.filter(x => found.has(x.split(".")[0])); store.set("nm_mine", ids); count(ids.length);
+      if (mine.hidden) return;
+      mine.innerHTML = "";
+      d.reports.forEach(r => {
+        const [cls] = LABEL[r.verdict] || ["LOG"];
+        const c = el("div", "card " + cls), top = el("div", "ctop");
+        top.append(el("b", null, r.asset), el("span", "chip " + r.status, STATUS[r.status] || r.status));
+        c.append(top, el("p", null, r.detail), el("div", "cmeta", r.id + " · " + new Date(r.received_at).toLocaleString([], {dateStyle: "medium", timeStyle: "short"})));
+        mine.appendChild(c);
+      });
+      if (!d.reports.length) mine.appendChild(el("div", "empty", "No reports yet."));
+    } catch (e) { if (!mine.hidden) { mine.innerHTML = ""; mine.appendChild(el("div", "empty", e.message)); } }
+  }
+  function tab(which) {
+    const m = which === "mine";
+    $("tabReport").setAttribute("aria-selected", String(!m)); $("tabMine").setAttribute("aria-selected", String(m));
+    chat.hidden = m; mine.hidden = !m; dock.hidden = m || !site;
+    if (m) refreshMine();
+  }
+  $("tabReport").onclick = () => tab("report");
+  $("tabMine").onclick = () => tab("mine");
+  setInterval(() => { if (!mine.hidden) refreshMine(); }, 20000);
+
+  setAction();
+  site ? start() : gate();
+})();
+</script>
+</body>
+</html>

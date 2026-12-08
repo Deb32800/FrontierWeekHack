@@ -1,0 +1,537 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NearMiss Safety Desk · Eastport Plant</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f4f2ee;--card:#fff;--ink:#141414;--ink2:#5c5850;--ink3:#8a857b;--line:#e3dfd7;--black:#111;--yellow:#ffc72c;
+  --act:#c62828;--esc:#d9480f;--watch:#9a6a00;--log:#6b6b6b;--ok:#1e7b3a;--sel:#fff8e1}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%}
+body{font-family:"IBM Plex Sans",system-ui,sans-serif;color:var(--ink);background:var(--paper);font-size:14px;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer}
+.mono{font-family:"IBM Plex Mono",monospace;font-weight:500}
+.shell{display:grid;grid-template-columns:220px 1fr;height:100vh}
+.rail{background:var(--black);color:#c9c4ba;display:flex;flex-direction:column;padding:18px 12px}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;padding:0 8px}
+.brand b{font-size:17px;letter-spacing:-.2px}
+.site{margin:22px 8px 18px;padding-top:16px;border-top:1px solid #2a2a2a}
+.site b{color:#fff;display:block;font-size:15px}
+.site small{color:#8d887f}
+.rail nav button{display:flex;align-items:center;width:100%;border:0;background:none;color:#b3ada2;padding:10px;border-radius:8px;font-weight:600;text-align:left}
+.rail nav button[aria-current=true]{background:#262626;color:#fff}
+.rail nav .n{margin-left:auto;background:var(--yellow);color:#111;border-radius:10px;padding:0 7px;font-size:12px;line-height:20px}
+.user{margin-top:auto;padding:14px 8px 0;border-top:1px solid #2a2a2a;font-size:13px}
+.user b{display:block;color:#fff;font-size:14px}
+.user span{display:block}
+.user button{margin-top:10px;border:1px solid #3a3a3a;background:none;color:#c9c4ba;border-radius:7px;padding:5px 10px;font-size:12px}
+.view{display:flex;flex-direction:column;min-width:0;height:100vh;overflow:hidden}
+.top{display:flex;align-items:flex-end;gap:16px;padding:22px 24px 14px}
+.top h1{margin:0;font-size:22px;letter-spacing:-.4px}
+.top .sub{color:var(--ink2);font-size:13px;margin-left:auto;display:flex;align-items:center;gap:7px}
+.top .sub i{width:7px;height:7px;border-radius:50%;background:var(--ok)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);margin:0 24px 16px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.kpi{padding:12px 18px;border-left:1px solid var(--line)}
+.kpi:first-child{border-left:0}
+.kpi span{color:var(--ink2);font-size:12px}
+.kpi b{display:block;font-size:26px;letter-spacing:-.5px;margin-top:2px}
+.kpi.hot b{color:var(--act)} .kpi.warm b{color:var(--esc)}
+.split{flex:1;min-height:0;display:grid;grid-template-columns:400px 1fr;gap:16px;padding:0 24px 20px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;min-height:0}
+.list{overflow-y:auto}
+.row{position:relative;padding:13px 16px 13px 20px;border-bottom:1px solid var(--line);cursor:pointer}
+.row:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px}
+.row.ACT:before{background:var(--act)} .row.ESC:before{background:var(--esc)} .row.WAT:before{background:var(--watch)} .row.LOG:before{background:var(--log)}
+.row:hover{background:#faf8f4}
+.row[aria-selected=true]{background:var(--sel)}
+.row.flash{animation:flash 2.5s ease}
+@keyframes flash{0%,35%{background:#ffe9a8}100%{background:transparent}}
+.r1{display:flex;align-items:center;gap:8px;font-size:12px}
+.vtxt{font-weight:700;letter-spacing:.4px}
+.vtxt.ACT{color:var(--act)} .vtxt.ESC{color:var(--esc)} .vtxt.WAT{color:var(--watch)} .vtxt.LOG{color:var(--log)}
+.r1 .id{margin-left:auto;color:var(--ink3)}
+.r2{font-weight:600;font-size:15px;margin-top:3px}
+.r3{color:var(--ink2);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tags{display:flex;gap:10px;margin-top:7px;font-size:12px;color:var(--ink3);flex-wrap:wrap}
+.tags .late{color:var(--act);font-weight:600} .tags .new{color:#111;background:var(--yellow);border-radius:4px;padding:0 6px;font-weight:600}
+.tags .warn{color:var(--act);font-weight:600}
+.detail{display:flex;flex-direction:column;overflow:hidden;border-top:5px solid var(--line)}
+.detail.ACT{border-top-color:var(--act)} .detail.ESC{border-top-color:var(--esc)} .detail.WAT{border-top-color:var(--watch)} .detail.LOG{border-top-color:var(--log)}
+.dscroll{flex:1;overflow-y:auto}
+.empty{color:var(--ink2);text-align:center;padding:80px 30px;line-height:1.5}
+.dhead{display:flex;gap:20px;padding:20px 24px 16px;border-bottom:1px solid var(--line)}
+.badge{display:inline-block;color:#fff;font-weight:700;font-size:12px;letter-spacing:.5px;border-radius:5px;padding:3px 8px}
+.badge.ACT{background:var(--act)} .badge.ESC{background:var(--esc)} .badge.WAT{background:var(--watch)} .badge.LOG{background:var(--log)}
+.dhead h2{margin:8px 0 4px;font-size:22px;letter-spacing:-.4px}
+.dhead .meta{color:var(--ink3);font-size:12px}
+.score{margin-left:auto;text-align:right}
+.score b{font-size:40px;line-height:1;letter-spacing:-1.5px}
+.score span{display:block;color:var(--ink2);font-size:12px;margin-top:4px}
+.sec{padding:18px 24px;border-bottom:1px solid var(--line)}
+.sec h3{margin:0 0 12px;font:500 11px "IBM Plex Mono",monospace;letter-spacing:1px;text-transform:uppercase;color:var(--ink2)}
+blockquote{margin:0;font-size:17px;line-height:1.5}
+.qmeta{color:var(--ink3);font-size:12px;margin-top:8px}
+.trans{color:var(--ink2);margin-top:6px;font-style:italic}
+.photo{display:flex;gap:14px;margin-top:14px;align-items:flex-start;color:var(--ink2)}
+.photo img{width:200px;border-radius:8px;border:1px solid var(--line)}
+.alert{margin-top:14px;border:1px solid #efb8b3;background:#fdf1f0;color:#7f1d1a;border-radius:8px;padding:10px 12px;font-weight:600}
+.alert small{display:block;font-weight:400;margin-top:4px;color:#8c3a36}
+.checks{margin:12px 0 0;padding:0;list-style:none;font-size:13px;color:var(--ink2)}
+.checks li{padding-left:18px;position:relative;margin-top:4px}
+.checks li:before{content:"";position:absolute;left:2px;top:7px;width:8px;height:8px;border-radius:2px;background:var(--yellow)}
+.tl{position:relative;height:74px;margin:6px 6px 0}
+.tl .axis{position:absolute;left:0;right:0;top:32px;height:2px;background:var(--line)}
+.tl .tick{position:absolute;top:44px;transform:translateX(-50%);font-size:11px;color:var(--ink3)}
+.tl .dot{position:absolute;top:24px;width:18px;height:18px;margin-left:-9px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px #cfc9bd}
+.tl .dot.open{background:var(--esc)} .tl .dot.closed{background:#b5afa4} .tl .dot.now{background:var(--ink);width:22px;height:22px;margin-left:-11px;top:22px}
+.tl .lab{position:absolute;top:2px;transform:translateX(-50%);font-size:11px;font-weight:600;white-space:nowrap}
+.summary{margin:6px 0 10px;font-size:15px;line-height:1.5}
+.past{width:100%;border-collapse:collapse;font-size:13px}
+.past td{padding:7px 8px 7px 0;border-top:1px solid var(--line);vertical-align:top}
+.past td:first-child{white-space:nowrap;color:var(--ink3);width:180px}
+.st{font-weight:600} .st.open{color:var(--esc)} .st.closed{color:var(--ink3)}
+.sb{display:grid;grid-template-columns:220px 1fr 44px;gap:8px 12px;align-items:center;font-size:13px}
+.sb .bar{height:8px;background:#efebe4;border-radius:4px;overflow:hidden}
+.sb .bar i{display:block;height:100%;background:var(--ink)}
+.sb em{font-style:normal;text-align:right;font-weight:600}
+.sb .total{font-weight:700;border-top:1px solid var(--line);padding-top:8px}
+.thr{margin-top:10px;font-size:12px;color:var(--ink3)}
+.agents{display:flex;gap:6px;flex-wrap:wrap;margin:-4px 0 12px}
+.agents span{font:500 11px "IBM Plex Mono",monospace;color:var(--ink2);border:1px solid var(--line);border-radius:5px;padding:2px 7px}
+.headline{font-size:16px;font-weight:600;line-height:1.45;margin:0 0 14px}
+.prec{border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:#faf8f4}
+.prec .case{font-weight:700;font-size:15px}
+.prec .case span{color:var(--act);font-weight:600;margin-left:6px}
+.prec p{margin:6px 0 0;line-height:1.45}
+.prec p b{font-weight:600}
+.prec .src{margin-top:8px;font-size:11px;color:var(--ink3)}
+.kv{display:grid;grid-template-columns:120px 1fr;gap:10px 14px;margin-top:16px;line-height:1.45}
+.kv dt{color:var(--ink2);font-size:13px}
+.kv dd{margin:0}
+.kv ul{margin:0;padding-left:16px}
+.notice{white-space:pre-wrap;background:#f7f5f0;border:1px solid var(--line);border-radius:8px;padding:10px 70px 10px 12px;font-size:13px;line-height:1.5;position:relative}
+.notice button{position:absolute;top:6px;right:6px;border:1px solid var(--line);background:#fff;border-radius:6px;font-size:11px;padding:2px 8px}
+.wait{display:flex;align-items:center;gap:10px;color:var(--ink2)}
+.spin{width:15px;height:15px;border-radius:50%;border:2px solid var(--ink);border-top-color:transparent;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.md{line-height:1.55} .md p{margin:6px 0}
+.decide{flex:none;border-top:1px solid var(--line);padding:12px 24px;background:#fbfaf7;display:flex;gap:10px;align-items:center}
+.decide input{flex:1;min-width:0;border:1px solid var(--line);border-radius:8px;padding:10px 12px;font:14px "IBM Plex Sans",sans-serif}
+.btn{border:0;border-radius:8px;padding:10px 14px;font-weight:600;white-space:nowrap}
+.btn.red{background:var(--act);color:#fff} .btn.green{background:var(--ok);color:#fff} .btn.line{background:#fff;border:1px solid #cfc9bd}
+.btn:disabled{opacity:.4;cursor:default}
+.done{flex:1;font-weight:600}
+.done.ok{color:var(--ok)}
+.toast{position:fixed;right:20px;bottom:96px;pointer-events:none;background:var(--black);color:#fff;padding:12px 16px;border-radius:10px;max-width:440px;line-height:1.4;opacity:0;transform:translateY(8px);transition:.25s;z-index:20}
+.toast.show{opacity:1;transform:none}
+.modal{position:fixed;inset:0;background:rgba(17,17,17,.78);display:grid;place-items:center;z-index:30}
+.modal form{background:#fff;border-radius:14px;padding:28px;width:380px}
+.modal .brand{color:var(--ink);padding:0;margin-bottom:18px}
+.modal h2{margin:0 0 6px;font-size:20px}
+.modal p{color:var(--ink2);margin:0 0 16px;line-height:1.45}
+.modal input{width:100%;padding:12px;border:1px solid var(--line);border-radius:8px;font:500 16px "IBM Plex Mono",monospace;letter-spacing:1px}
+.modal .btn{width:100%;margin-top:12px;background:var(--black);color:#fff;padding:12px}
+.modal .err{color:var(--act);font-size:13px;margin-top:8px;min-height:18px}
+.replay{flex:1;overflow-y:auto;padding:0 24px 28px}
+.cases{display:inline-flex;gap:4px;padding:4px;background:#e8e4dc;border-radius:10px;margin-bottom:16px}
+.cases button{border:0;background:none;border-radius:7px;padding:8px 14px;font-weight:600;color:var(--ink2)}
+.cases button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.hero{display:grid;grid-template-columns:1fr repeat(3,auto);gap:28px;align-items:end;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px 24px}
+.hero h2{margin:0;font-size:24px;letter-spacing:-.5px}
+.hero p{margin:8px 0 0;color:var(--ink2);line-height:1.45;max-width:560px}
+.stat{text-align:right}
+.stat b{display:block;font-size:34px;letter-spacing:-1px;line-height:1}
+.stat span{color:var(--ink2);font-size:12px}
+.stat.hot b{color:var(--act)}
+.claim{margin:14px 0;padding:14px 18px;background:var(--black);color:#fff;border-radius:12px;font-size:16px;line-height:1.45}
+.claim b{color:var(--yellow)}
+.track{position:relative;height:110px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.track .axis{position:absolute;left:28px;right:28px;top:56px;height:2px;background:var(--line)}
+.track .dot{position:absolute;top:47px;width:20px;height:20px;margin-left:-10px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px #cfc9bd}
+.track .dot.ACT{background:var(--act)} .track .dot.ESC{background:var(--esc)} .track .dot.WAT{background:var(--watch)} .track .dot.LOG{background:var(--log)}
+.track .ev{position:absolute;top:45px;width:24px;height:24px;margin-left:-12px;background:var(--black);border-radius:4px}
+.track .lab{position:absolute;top:78px;transform:translateX(-50%);font-size:11px;color:var(--ink2);white-space:nowrap}
+.track .flag{position:absolute;top:16px;transform:translateX(-50%);font-size:11px;font-weight:700;color:#fff;background:var(--act);border-radius:4px;padding:2px 6px;white-space:nowrap}
+.legend{display:flex;gap:16px;margin:10px 2px 0;font-size:12px;color:var(--ink2)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+table.rt{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:16px}
+.rt th{text-align:left;font:500 11px "IBM Plex Mono",monospace;letter-spacing:.8px;text-transform:uppercase;color:var(--ink2);padding:10px 12px;background:#faf8f4}
+.rt td{padding:11px 12px;border-top:1px solid var(--line);vertical-align:top;line-height:1.45}
+.rt td.q{font-style:italic}
+.rt .vt{font-weight:700;font-size:12px;letter-spacing:.4px;white-space:nowrap}
+.limits{margin-top:16px;background:#fffaeb;border:1px solid #f1e2b0;border-radius:12px;padding:14px 18px;color:#5f4a10;line-height:1.5}
+.limits ul{margin:6px 0 0;padding-left:18px}
+.sources{margin-top:10px;color:var(--ink3);font-size:12px;line-height:1.5}
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="rail">
+    <div class="brand"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" rx="5" fill="#ffc72c"/><path d="M-2 14 10 2h5L3 14zm7 8L21 10v5l-7 7z" fill="#111"/></svg><b>NearMiss</b></div>
+    <div class="site"><b>Eastport Plant</b><small>Safety desk</small></div>
+    <nav>
+      <button id="navLive" aria-current="true">Live warnings<span class="n" id="navCount" hidden></span></button>
+      <button id="navReplay" aria-current="false">Replays</button>
+    </nav>
+    <div class="user" id="me"></div>
+  </aside>
+
+  <section class="view" id="liveView">
+    <div class="top"><h1>Live warnings</h1><div class="sub"><i></i><span id="updated">Connecting…</span></div></div>
+    <div class="kpis">
+      <div class="kpi"><span>Open warnings</span><b id="kOpen">–</b></div>
+      <div class="kpi" id="kOverBox"><span>Overdue</span><b id="kOver">–</b></div>
+      <div class="kpi" id="kActBox"><span>Act now</span><b id="kAct">–</b></div>
+      <div class="kpi" id="kStopBox"><span>Work stopped</span><b id="kStop">–</b></div>
+    </div>
+    <div class="split">
+      <div class="panel list" id="list"></div>
+      <div class="panel detail" id="detail"><div class="dscroll"><div class="empty">Choose a warning to see the worker's words, every earlier report on that equipment, how it was scored, and what the agents found.</div></div></div>
+    </div>
+  </section>
+
+  <section class="view" id="replayView" hidden>
+    <div class="top"><h1>Replays</h1><div class="sub">Real warnings from the public record, run through the same rules</div></div>
+    <div class="replay">
+      <div class="cases" id="cases">
+        <button data-case="itaewon" aria-pressed="true">Itaewon, Seoul · 2022</button>
+        <button data-case="beirut" aria-pressed="false">Beirut port · 2020</button>
+        <button data-case="surfside" aria-pressed="false">Surfside, Florida · 2021</button>
+      </div>
+      <div id="replayBody"></div>
+    </div>
+  </section>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js"></script>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const V = {"ACT NOW": "ACT", "ESCALATE": "ESC", "WATCH": "WAT", "LOG": "LOG"};
+  const ss = {get(k) { try { return sessionStorage.getItem(k); } catch { return null; } }, set(k, v) { try { v == null ? sessionStorage.removeItem(k) : sessionStorage.setItem(k, v); } catch {} }};
+  let token = ss.get("nm_token"), who = JSON.parse(ss.get("nm_who") || "null");
+  let selected = null, seen = null, timer = null, items = [], replayCase = "itaewon", waiting = null;
+
+  function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function toast(m) { const t = $("toast"); t.textContent = m; t.classList.add("show"); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove("show"), 4500); }
+  function when(iso) { return new Date(iso).toLocaleString([], {day: "numeric", month: "short", hour: "2-digit", minute: "2-digit"}); }
+  function daysAgo(iso) { return Math.max(0, (Date.now() - new Date(iso).getTime()) / 86400000); }
+
+  async function api(path, body) {
+    const ctl = new AbortController(), limit = setTimeout(() => ctl.abort(), path.startsWith("prepare") ? 120000 : 20000);
+    let r;
+    try {
+      r = await fetch("/api/app/" + path, {method: body ? "POST" : "GET", signal: ctl.signal,
+        headers: {"Content-Type": "application/json", ...(token ? {"Authorization": "Bearer " + token} : {})}, body: body ? JSON.stringify(body) : undefined});
+    } catch (e) { throw new Error(e.name === "AbortError" ? "The server took too long. Retrying…" : "Connection problem. Retrying…"); }
+    finally { clearTimeout(limit); }
+    let data = {}; try { data = await r.json(); } catch {}
+    if (r.status === 401 && !path.startsWith("login")) { signOut(); throw new Error(data.error || "Please sign in."); }
+    if (!r.ok) throw new Error(data.error || "Something went wrong.");
+    return data;
+  }
+
+  function renderMe() {
+    const m = $("me"); m.innerHTML = "";
+    if (!who) return;
+    m.append(el("span", null, "Signed in"), el("b", null, who.name), el("span", null, who.role));
+    const b = el("button", null, "Sign out"); b.onclick = signOut; m.appendChild(b);
+  }
+  function signOut() { token = null; who = null; ss.set("nm_token", null); ss.set("nm_who", null); renderMe(); signIn(); }
+  function signIn() {
+    if (document.querySelector(".modal")) return;
+    const m = el("div", "modal"), f = el("form");
+    f.innerHTML = '<div class="brand"><svg width="24" height="24" viewBox="0 0 24 24"><rect width="24" height="24" rx="5" fill="#ffc72c"/><path d="M-2 14 10 2h5L3 14zm7 8L21 10v5l-7 7z" fill="#111"/></svg><b>NearMiss</b></div>';
+    f.append(el("h2", null, "Safety desk"), el("p", null, "Sign in with your personal manager code. Every decision is recorded under your name."));
+    const inp = el("input"); inp.type = "password"; inp.placeholder = "MGR-XXXX-XXXX"; inp.autocomplete = "current-password";
+    const btn = el("button", "btn", "Sign in"); btn.type = "submit";
+    const err = el("div", "err");
+    f.append(inp, btn, err); m.appendChild(f); document.body.appendChild(m); inp.focus();
+    f.onsubmit = async e => {
+      e.preventDefault(); btn.disabled = true; err.textContent = "";
+      try {
+        const s = await api("login", {code: inp.value});
+        token = s.token; who = {name: s.name, role: s.role}; ss.set("nm_token", token); ss.set("nm_who", JSON.stringify(who));
+        m.remove(); renderMe(); refresh();
+      } catch (x) { err.textContent = x.message; btn.disabled = false; }
+    };
+  }
+
+  async function refresh() {
+    if (!token) return;
+    try {
+      const d = await api("warnings");
+      $("kOpen").textContent = d.open_warnings; $("kOver").textContent = d.overdue;
+      const act = d.by_verdict["ACT NOW"] || 0, stop = Object.keys(d.stop_work_in_force || {}).length;
+      $("kAct").textContent = act; $("kStop").textContent = stop;
+      $("kOverBox").className = "kpi" + (d.overdue ? " warm" : ""); $("kActBox").className = "kpi" + (act ? " hot" : ""); $("kStopBox").className = "kpi" + (stop ? " hot" : "");
+      $("navCount").hidden = !d.open_warnings; $("navCount").textContent = d.open_warnings;
+      $("updated").textContent = "Live · " + new Date().toLocaleTimeString([], {hour: "2-digit", minute: "2-digit", second: "2-digit"});
+      const fresh = seen ? d.items.filter(i => !seen.has(i.report_id)) : [];
+      seen = new Set(d.items.map(i => i.report_id)); items = d.items;
+      renderList(new Set(fresh.map(i => i.report_id)));
+      fresh.forEach(i => toast(`New report ${i.report_id}: ${i.verdict} on ${i.asset_id} ${i.asset_name}`));
+      if (fresh.length && !selected) open(fresh[0].report_id);
+      else if (waiting && waiting === selected) open(selected);
+    } catch (e) { $("updated").textContent = e.message; }
+  }
+  function renderList(fresh) {
+    const list = $("list"); list.innerHTML = "";
+    if (!items.length) { list.appendChild(el("div", "empty", "No open warnings.")); return; }
+    items.forEach(i => {
+      const r = el("div", "row " + V[i.verdict] + (fresh.has(i.report_id) ? " flash" : ""));
+      r.setAttribute("aria-selected", String(i.report_id === selected));
+      const r1 = el("div", "r1"); r1.append(el("span", "vtxt " + V[i.verdict], i.verdict), el("span", "id mono", i.report_id));
+      const tags = el("div", "tags");
+      const age = daysAgo(i.received_at);
+      tags.appendChild(age < 0.01 ? el("span", "new", "New") : el("span", null, "Open " + i.open_for));
+      if (i.overdue) tags.appendChild(el("span", "late", "Overdue " + i.overdue_by));
+      if (i.has_photo) tags.appendChild(el("span", null, "Photo"));
+      if (i.language && i.language !== "English") tags.appendChild(el("span", null, i.language));
+      if (i.suspicious) tags.appendChild(el("span", "warn", "Tried to instruct the AI"));
+      if (i.decision && i.decision !== "none") tags.appendChild(el("span", null, i.decision === "APPROVED" ? "Approved" : "Downgraded"));
+      r.append(r1, el("div", "r2", `${i.asset_id} · ${i.asset_name}`), el("div", "r3", i.text), tags);
+      r.onclick = () => open(i.report_id);
+      list.appendChild(r);
+    });
+  }
+
+  async function open(id) {
+    const same = id === selected;
+    selected = id; clearTimeout(timer);
+    document.querySelectorAll(".row").forEach((n, k) => n.setAttribute("aria-selected", String(items[k]?.report_id === id)));
+    try {
+      const f = await api("report/" + id);
+      if (selected !== id) return;
+      const keep = same ? ($("detail").querySelector(".dscroll") || {}).scrollTop || 0 : 0;
+      renderDetail(f);
+      const sc = $("detail").querySelector(".dscroll"); if (sc && keep) sc.scrollTop = keep;
+    } catch (e) {
+      if (same && waiting === id) { timer = setTimeout(() => open(id), 4000); return; }
+      const d = $("detail"); d.className = "panel detail"; d.innerHTML = ""; d.appendChild(el("div", "empty", e.message));
+    }
+  }
+
+  function section(title) { const s = el("div", "sec"); s.appendChild(el("h3", null, title)); return s; }
+
+  function renderDetail(f) {
+    const r = f.report, risk = f.risk, a = f.asset, cls = V[risk.verdict];
+    const d = $("detail"); d.className = "panel detail " + cls; d.innerHTML = "";
+    const sc = el("div", "dscroll"); d.appendChild(sc);
+
+    const head = el("div", "dhead"), t = el("div");
+    t.append(el("span", "badge " + cls, risk.verdict), el("h2", null, `${a.id} · ${a.name}`),
+             el("div", "meta mono", `${r.id} · ${when(r.received_at)} · ${a.area}`));
+    const s = el("div", "score"); s.append(el("b", null, risk.score), el("span", null, `risk score · ${risk.verdict} from ${risk.thresholds[risk.verdict] || 0}`));
+    head.append(t, s); sc.appendChild(head);
+
+    const rep = section("Worker's report");
+    rep.appendChild(el("blockquote", null, r.text));
+    rep.appendChild(el("div", "qmeta", [r.reporter && r.reporter !== "Not given" ? r.reporter : "Anonymous", r.shift !== "unknown" ? r.shift + " shift" : null, r.language && r.language !== "English" ? r.language : null].filter(Boolean).join(" · ")));
+    const brief = parseBrief(f.brief);
+    if (brief && brief.translation) rep.appendChild(el("div", "trans", brief.translation));
+    if (f.photo || r.photo_finding) {
+      const ph = el("div", "photo");
+      if (f.photo) { const img = el("img"); img.src = f.photo; img.alt = "Worker's photo"; ph.appendChild(img); }
+      if (r.photo_finding) ph.appendChild(el("div", null, "In the photo: " + r.photo_finding));
+      rep.appendChild(ph);
+    }
+    const checks = (risk.engine_checks || []);
+    if (risk.suspicious_instructions) {
+      const al = el("div", "alert", "This report tried to instruct the AI.");
+      const shield = checks.some(c => c.includes("Prompt Shields"));
+      al.appendChild(el("small", null, (shield ? "Microsoft Foundry Prompt Shields blocked it. NearMiss removed the instruction and scored only the hazard. " : "It was treated as data. ") + "The score is unchanged."));
+      rep.appendChild(al);
+    }
+    const plain = checks.filter(c => !c.includes("instruction aimed at the AI") && !c.includes("Prompt Shields"));
+    if (plain.length) {
+      rep.appendChild(el("div", "qmeta", "Checked in code (these can only raise a risk):"));
+      const ul = el("ul", "checks"); plain.forEach(c => ul.appendChild(el("li", null, c))); rep.appendChild(ul);
+    }
+    sc.appendChild(rep);
+
+    const pat = section(`Pattern on ${a.id} · last ${f.pattern.window_days} days`);
+    pat.appendChild(el("p", "summary", f.pattern.summary));
+    const tl = el("div", "tl"); tl.appendChild(el("div", "axis"));
+    const W = f.pattern.window_days, x = days => (100 - Math.min(days, W) / W * 100) + "%";
+    [W, Math.round(W * 2 / 3), Math.round(W / 3)].forEach((dd, k0) => { const k = el("span", "tick", dd + " days ago"); k.style.left = x(dd); if (!k0) k.style.transform = "none"; tl.appendChild(k); });
+    const nk = el("span", "tick", "now"); nk.style.left = "100%"; nk.style.transform = "translateX(-100%)"; tl.appendChild(nk);
+    f.pattern.earlier_reports.forEach(e => { const p = x(daysAgo(e.received_at)); const dot = el("span", "dot " + e.status); dot.style.left = p; dot.title = `${e.id} · ${e.status}`; tl.appendChild(dot); const lb = el("span", "lab", e.id); lb.style.left = p; tl.appendChild(lb); });
+    const nd = el("span", "dot now"); nd.style.left = "100%"; tl.appendChild(nd);
+    pat.appendChild(tl);
+    if (f.pattern.earlier_reports.length) {
+      const tb = el("table", "past");
+      f.pattern.earlier_reports.forEach(e => {
+        const tr = el("tr"), c1 = el("td"), c2 = el("td");
+        c1.append(el("span", "mono", e.id), document.createElement("br"), el("span", null, `${e.age} · ${e.shift} shift · `), el("span", "st " + e.status, e.status));
+        c2.textContent = e.text; tr.append(c1, c2); tb.appendChild(tr);
+      });
+      pat.appendChild(tb);
+    }
+    sc.appendChild(pat);
+
+    const sco = section("How the score was built · fixed rules, same answer every time");
+    const sb = el("div", "sb");
+    risk.breakdown.forEach(l => { const b = el("div", "bar"), i = el("i"); i.style.width = Math.min(100, l.points / 40 * 100) + "%"; b.appendChild(i); sb.append(el("span", null, l.rule), b, el("em", null, "+" + l.points)); });
+    const tl1 = el("span", "total", "Total"), tl2 = el("span", "total"), tl3 = el("em", "total", risk.score); sb.append(tl1, tl2, tl3);
+    sco.appendChild(sb);
+    sco.appendChild(el("div", "thr", `ACT NOW from ${risk.thresholds["ACT NOW"]} · ESCALATE from ${risk.thresholds.ESCALATE} · WATCH from ${risk.thresholds.WATCH}` + (risk.hard_rule ? ` · ${risk.hard_rule}` : "")));
+    sc.appendChild(sco);
+
+    const ag = section("What the agents found");
+    const chips = el("div", "agents"); ["Intake", "Pattern", "Precedent", "Brief"].forEach(n => chips.appendChild(el("span", null, n + " agent"))); ag.appendChild(chips);
+    const st = f.brief && f.brief.status;
+    waiting = (st === "writing" || st === "pattern") ? r.id : null;
+    if (st === "ready" && brief) renderBrief(ag, brief);
+    else if (st === "ready") { const m = el("div", "md"); m.innerHTML = DOMPurify.sanitize(marked.parse(f.brief.text || "")); ag.appendChild(m); }
+    else if (st === "writing" || st === "pattern") {
+      const w = el("div", "wait"); w.append(el("div", "spin"), el("span", null, "The Precedent and Brief agents are working…")); ag.appendChild(w);
+      timer = setTimeout(() => open(r.id), 4000);
+      if (st === "pattern") api("prepare", {report_id: r.id}).catch(() => {});
+    } else {
+      const go = el("button", "btn line", "Ask the agents for a brief");
+      go.onclick = () => { go.disabled = true; go.textContent = "Working…"; api("prepare", {report_id: r.id}).finally(() => open(r.id)); setTimeout(() => open(r.id), 1500); };
+      ag.appendChild(go);
+    }
+    sc.appendChild(ag);
+
+    const dec = el("div", "decide");
+    if (r.status === "closed") {
+      dec.appendChild(el("div", "done ok", `Closed by ${r.closed_by || "a manager"}: ${r.closure_note || "fixed"}`));
+    } else if (r.decision) {
+      dec.appendChild(el("div", "done", `${r.decision === "APPROVED" ? (risk.verdict === "ACT NOW" ? "Stop-work approved" : "Approved") : "Downgraded"} by ${r.decided_by}${r.decision_note ? ": " + r.decision_note : ""}`));
+      addClose(dec, r);
+    } else {
+      const note = el("input"); note.placeholder = "Reason or fix (for Downgrade or Close)";
+      const ap = el("button", "btn red", risk.verdict === "ACT NOW" ? "Approve stop-work" : "Approve");
+      const dn = el("button", "btn line", "Downgrade");
+      const cl = el("button", "btn green", "Close as fixed");
+      const go = async kind => {
+        if (kind !== "APPROVE" && note.value.trim().length < 8) { toast("Write the reason, or what was done to fix it, first."); note.focus(); return; }
+        [ap, dn, cl].forEach(b => b.disabled = true);
+        try { const res = await api("decide", {report_id: r.id, decision: kind, note: note.value.trim()}); toast(res.changes[0] + (res.saved_to_memory ? " Saved to Foundry memory." : "")); await refresh(); open(r.id); }
+        catch (e) { toast(e.message); [ap, dn, cl].forEach(b => b.disabled = false); }
+      };
+      ap.onclick = () => go("APPROVE"); dn.onclick = () => go("DOWNGRADE"); cl.onclick = () => go("CLOSE");
+      dec.append(note, ap, dn, cl);
+    }
+    d.appendChild(dec);
+  }
+  function addClose(dec, r) {
+    const note = el("input"); note.placeholder = "What was done to fix it";
+    const cl = el("button", "btn green", "Close as fixed");
+    cl.onclick = async () => {
+      if (note.value.trim().length < 8) { toast("Write what was done to fix it first."); note.focus(); return; }
+      cl.disabled = true;
+      try { const res = await api("decide", {report_id: r.id, decision: "CLOSE", note: note.value.trim()}); toast(res.changes[0]); await refresh(); open(r.id); }
+      catch (e) { toast(e.message); cl.disabled = false; }
+    };
+    dec.append(note, cl);
+  }
+  function parseBrief(b) {
+    if (!b || b.status !== "ready" || !b.text) return null;
+    const t = b.text.trim(), s = t.indexOf("{"), e = t.lastIndexOf("}");
+    if (s < 0 || e < 0) return null;
+    try { return JSON.parse(t.slice(s, e + 1)); } catch { return null; }
+  }
+  function renderBrief(box, b) {
+    if (b.headline) box.appendChild(el("p", "headline", b.headline));
+    if (b.precedent && b.precedent.case) {
+      const p = el("div", "prec"), c = el("div", "case", b.precedent.case);
+      if (b.precedent.deaths) c.appendChild(el("span", null, b.precedent.deaths));
+      p.appendChild(c);
+      const m = el("p"); m.append(el("b", null, "Same warning signs: "), document.createTextNode(b.precedent.match || "")); p.appendChild(m);
+      const l = el("p"); l.append(el("b", null, "Lesson: "), document.createTextNode(b.precedent.lesson || "")); p.appendChild(l);
+      if (b.precedent.source) p.appendChild(el("div", "src mono", "Source: " + b.precedent.source));
+      box.appendChild(p);
+    }
+    const kv = el("dl", "kv");
+    const row = (k, v) => { kv.append(el("dt", null, k)); const dd = el("dd"); if (v instanceof Node) dd.appendChild(v); else dd.textContent = v; kv.append(dd); };
+    if (b.action) row("Action now", b.action);
+    if (b.rules && b.rules.length) { const ul = el("ul"); b.rules.forEach(x => ul.appendChild(el("li", null, x))); row("Site rules", ul); }
+    if (b.notice) { const n = el("div", "notice", b.notice), cp = el("button", null, "Copy"); cp.onclick = () => { navigator.clipboard?.writeText(b.notice); cp.textContent = "Copied"; }; n.appendChild(cp); row("Notice to send", n); }
+    if (b.memory && b.memory.length) { const ul = el("ul"); b.memory.forEach(x => ul.appendChild(el("li", null, x))); row("From memory", ul); }
+    if (b.decision) row("Decision", b.decision);
+    box.appendChild(kv);
+  }
+
+  async function loadReplay(c) {
+    replayCase = c;
+    document.querySelectorAll("#cases button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.case === c)));
+    const body = $("replayBody"); body.innerHTML = ""; body.appendChild(el("div", "empty", "Loading…"));
+    try {
+      const r = await (await fetch("/api/app/replay/" + c)).json();
+      body.innerHTML = "";
+      const act = r.nearmiss_would_have_said_act_now, esc = r.nearmiss_would_have_escalated, key = act || esc;
+      const hero = el("div", "hero"), t = el("div");
+      t.append(el("h2", null, r.title), el("p", null, `${r.event.date}. ${r.event.what_happened}`));
+      const s1 = el("div", "stat hot"); s1.append(el("b", null, r.event.deaths), el("span", null, "people died"));
+      const s2 = el("div", "stat"); s2.append(el("b", null, r.warnings_on_record), el("span", null, "warnings on record"));
+      const s3 = el("div", "stat"); s3.append(el("b", null, key ? key.time_before_event : "–"), el("span", null, act ? "warning before: ACT NOW" : "warning before: ESCALATE"));
+      hero.append(t, s1, s2, s3); body.appendChild(hero);
+      const claim = el("div", "claim");
+      if (act) claim.innerHTML = DOMPurify.sanitize(`NearMiss's rules would have said <b>ACT NOW</b> at warning ${act.warning} of ${act.of} (${act.time_label}), <b>${act.time_before_event}</b> before.`);
+      else if (esc) claim.innerHTML = DOMPurify.sanitize(`NearMiss's rules would have <b>escalated</b> at warning ${esc.warning} of ${esc.of} (${esc.time_label}), <b>${esc.time_before_event}</b> before. They would not have said ACT NOW.`);
+      claim.appendChild(el("div", null, "Who received the warnings: " + r.who_received_the_warnings + "."));
+      claim.lastChild.style.cssText = "font-size:13px;color:#c9c4ba;margin-top:6px";
+      body.appendChild(claim);
+
+      const track = el("div", "track"); track.appendChild(el("div", "axis")); body.appendChild(track);
+      const t0 = new Date(r.steps[0].time).getTime(), tE = new Date(r.event.time).getTime();
+      const place = () => {
+        track.querySelectorAll(".dot,.lab,.flag,.ev").forEach(n => n.remove());
+        const W = track.clientWidth - 56, X = tt => 28 + W * ((tt - t0) / Math.max(1, tE - t0));
+        const marks = new Set([0, (esc?.warning || 1) - 1, (act?.warning || 1) - 1]);
+        r.steps.forEach((s, k) => {
+          const px = X(new Date(s.time).getTime()) + "px";
+          const dot = el("span", "dot " + V[s.nearmiss_verdict]); dot.style.left = px; dot.title = `${s.time_label} · ${s.nearmiss_verdict}`; track.appendChild(dot);
+          if (marks.has(k)) { const lb = el("span", "lab", s.time_label); lb.style.left = px; track.appendChild(lb); }
+          if (act && k === act.warning - 1) { const fl = el("span", "flag", "ACT NOW"); fl.style.left = px; track.appendChild(fl); }
+        });
+        const ev = el("span", "ev"); ev.style.left = X(tE) + "px"; track.appendChild(ev);
+        const evl = el("span", "lab", r.event.date); evl.style.left = X(tE) + "px"; evl.style.fontWeight = "700"; evl.style.color = "#111"; evl.style.transform = "translateX(-80%)"; track.appendChild(evl);
+      };
+      requestAnimationFrame(place); window.onresize = place;
+      const lg = el("div", "legend");
+      [["ACT", "Act now"], ["ESC", "Escalate"], ["WAT", "Watch"]].forEach(([c2, n]) => { const s = el("span"); const i = el("i"); i.style.background = `var(--${{ACT: "act", ESC: "esc", WAT: "watch"}[c2]})`; s.append(i, document.createTextNode(n)); lg.appendChild(s); });
+      const sEv = el("span"); const iEv = el("i"); iEv.style.background = "#111"; iEv.style.borderRadius = "2px"; sEv.append(iEv, document.createTextNode("The disaster")); lg.appendChild(sEv);
+      body.appendChild(lg);
+
+      const tb = el("table", "rt"), hr = el("tr");
+      ["#", "When", "From", "What was said", "What happened to it", "NearMiss"].forEach(h => hr.appendChild(el("th", null, h)));
+      tb.appendChild(hr);
+      r.steps.forEach(s => {
+        const tr = el("tr"), v = el("td", "vt", s.nearmiss_verdict); v.style.color = `var(--${{ACT: "act", ESC: "esc", WAT: "watch", LOG: "log"}[V[s.nearmiss_verdict]]})`;
+        tr.append(el("td", "mono", s.warning), el("td", null, s.time_label), el("td", null, s.from), el("td", s.is_direct_quote ? "q" : null, s.text), el("td", null, s.what_actually_happened), v);
+        tb.appendChild(tr);
+      });
+      body.appendChild(tb);
+      const lim = el("div", "limits"); lim.appendChild(el("b", null, "What this replay does and does not show"));
+      const ul = el("ul"); r.honest_limits.forEach(x => ul.appendChild(el("li", null, x))); lim.appendChild(ul); body.appendChild(lim);
+      body.appendChild(el("div", "sources", "Sources: " + r.sources.join("; ")));
+    } catch (e) { body.innerHTML = ""; body.appendChild(el("div", "empty", "Could not load the replay.")); }
+  }
+  document.querySelectorAll("#cases button").forEach(b => b.onclick = () => loadReplay(b.dataset.case));
+
+  function view(w) {
+    $("liveView").hidden = w !== "live"; $("replayView").hidden = w !== "replay";
+    $("navLive").setAttribute("aria-current", String(w === "live")); $("navReplay").setAttribute("aria-current", String(w === "replay"));
+    if (w === "replay") loadReplay(replayCase);
+  }
+  $("navLive").onclick = () => view("live");
+  $("navReplay").onclick = () => view("replay");
+  if (location.hash === "#replay") view("replay");
+
+  renderMe();
+  if (!token) signIn(); else refresh();
+  setInterval(refresh, 10000);
+})();
+</script>
+</body>
+</html>

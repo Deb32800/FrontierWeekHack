@@ -1,0 +1,32 @@
+[
+  {
+    "id": "D-0031",
+    "days_ago": 55,
+    "report_id": "NM-0841",
+    "asset_id": "T-401",
+    "decision": "CLOSE",
+    "verdict_at_decision": "WATCH",
+    "decided_by": "Instrument supervisor",
+    "note": "Level transmitter freed and recalibrated. Returned to service. No root cause found."
+  },
+  {
+    "id": "D-0038",
+    "days_ago": 40,
+    "report_id": "NM-0855",
+    "asset_id": "RD-530",
+    "decision": "CLOSE",
+    "verdict_at_decision": "WATCH",
+    "decided_by": "Loading bay supervisor",
+    "note": "Drivers briefed at the toolbox talk. No physical change made to the crossing."
+  },
+  {
+    "id": "D-0044",
+    "days_ago": 33,
+    "report_id": "NM-0869",
+    "asset_id": "R-202",
+    "decision": "CLOSE",
+    "verdict_at_decision": "WATCH",
+    "decided_by": "Safety Manager (Maria Okafor)",
+    "note": "Work stopped until a personal lock was fitted. Standing instruction: no work on any equipment without a personal lock, no exceptions."
+  }
+]

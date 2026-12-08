@@ -1,0 +1,98 @@
+{
+  "gas_release": {
+    "label": "Gas or vapour release",
+    "family": "process",
+    "potential": 4,
+    "definition": "Smell, leak or detector alarm of flammable or toxic gas or vapour."
+  },
+  "liquid_leak_spill": {
+    "label": "Liquid leak or spill",
+    "family": "process",
+    "potential": 3,
+    "definition": "Process liquid, oil, fuel or chemical leaking, dripping or spilled."
+  },
+  "pressure_overfill": {
+    "label": "Overpressure or overfill",
+    "family": "process",
+    "potential": 4,
+    "definition": "Pressure too high, vessel or tank close to overfilling, relief device lifting or missing."
+  },
+  "fire_ignition": {
+    "label": "Fire or ignition source",
+    "family": "process",
+    "potential": 4,
+    "definition": "Smoke, flame, sparks, hot work or hot surface near flammables."
+  },
+  "isolation_lockout": {
+    "label": "Isolation or lock-out failure",
+    "family": "process",
+    "potential": 4,
+    "definition": "Equipment not isolated, lock or tag missing, wrong valve line-up, work on live equipment."
+  },
+  "alarm_instrument": {
+    "label": "Alarm or instrument fault",
+    "family": "process",
+    "potential": 3,
+    "definition": "Gauge, transmitter, alarm or trip stuck, wrong, inhibited or untested, with no leak yet."
+  },
+  "confined_space": {
+    "label": "Confined space",
+    "family": "process",
+    "potential": 4,
+    "definition": "Entry into a vessel, tank, pit or drain without proper permit, gas test or standby."
+  },
+  "hazardous_storage": {
+    "label": "Dangerous goods stored unsafely",
+    "family": "process",
+    "potential": 4,
+    "definition": "Explosive, flammable or reactive material stored in an unsuitable place or condition."
+  },
+  "structural_integrity": {
+    "label": "Structural damage",
+    "family": "structure",
+    "potential": 4,
+    "definition": "Cracks, corrosion or damage to a load-bearing structure, support or foundation."
+  },
+  "crowd_density": {
+    "label": "Dangerous crowding",
+    "family": "public",
+    "potential": 4,
+    "definition": "Too many people in a confined place, people being pushed or unable to move."
+  },
+  "work_at_height": {
+    "label": "Work at height",
+    "family": "personal",
+    "potential": 3,
+    "definition": "Scaffold, ladder, roof or platform defect, missing edge protection, falling-object risk."
+  },
+  "lifting_dropped_object": {
+    "label": "Lifting or dropped object",
+    "family": "personal",
+    "potential": 3,
+    "definition": "Crane, hoist, sling or load problem; a load dropped or swinging over people."
+  },
+  "vehicle_traffic": {
+    "label": "Vehicle and pedestrian traffic",
+    "family": "personal",
+    "potential": 3,
+    "definition": "Forklift, truck or car close call with a person, speeding, blind spot, reversing."
+  },
+  "electrical": {
+    "label": "Electrical",
+    "family": "personal",
+    "potential": 3,
+    "definition": "Exposed live parts, damaged cable, open panel, shock or arc risk."
+  },
+  "ppe_behaviour": {
+    "label": "PPE or unsafe behaviour",
+    "family": "personal",
+    "potential": 2,
+    "definition": "Missing or wrong protective equipment, short-cut or rule not followed, no equipment defect."
+  },
+  "slip_trip_housekeeping": {
+    "label": "Slip, trip or housekeeping",
+    "family": "personal",
+    "potential": 1,
+    "definition": "Wet floor, trip hazard, poor lighting, clutter, blocked walkway."
+  }
+}
