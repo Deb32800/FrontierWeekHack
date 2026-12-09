@@ -136,7 +136,7 @@ def banner():
 
 def kpis():
     items = [("6", "Foundry agents, each with one job"), ("18 s", "from the worker's report to STOP WORK on the phone"),
-             ("33/34", "verdicts exactly right in evaluation"), ("1 h 42 min", "earlier than the Itaewon crush, in the replay")]
+             ("33/34", "verdicts exact; the one miss was rated too low"), ("1 h 42 min", "earlier than the Itaewon crush, in the replay")]
     h = 440
     img = Image.new("RGB", (W, h), WHITE)
     d = ImageDraw.Draw(img)
